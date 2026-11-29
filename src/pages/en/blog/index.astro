@@ -3,418 +3,77 @@ import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import FloatingButtons from '../../../components/FloatingButtons.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
 import { getCollection } from 'astro:content';
-import { getLangFromUrl, useTranslations } from '../../../utils/i18n';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
-const allPosts = await getCollection('blog', ({ data }) => {
-  return data.draft !== true;
-});
-
-const sortedPosts = allPosts.sort(
+// Solo artículos con traducción real al inglés
+const posts = (await getCollection('blog-en', ({ data }) => data.draft !== true)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+const spanishCount = (await getCollection('blog', ({ data }) => data.draft !== true)).length;
 
-// Obtener todas las categorías únicas
-const allCategories = [...new Set(allPosts.flatMap(post => post.data.tags))].sort();
-
-// Mapeo de categorías a las claves de traducción
-const categoryMap: Record<string, string> = {
-  'Vue.js': 'vue',
-  'Nuxt.js': 'nuxt',
-  'JavaScript': 'javascript',
-  'SEO': 'seo',
-  'Frontend': 'frontend',
-  'CSS': 'css',
-  'Git': 'git',
-  'Testing': 'testing',
-  'Performance': 'performance',
-  'Accessibility': 'accessibility',
-  'Design': 'design',
-  'Tools': 'tools',
-  'Best Practices': 'bestpractices',
-  'Deployment': 'deployment',
-  'API': 'api',
-  'Composition API': 'composition',
-  'ES6+': 'es6+',
-  'A11Y': 'a11y',
-  'Figma': 'figma',
-  'Tailwind CSS': 'tailwind',
-  'VS Code': 'vscode',
-  'Tips': 'tips',
-  'Content Strategy': 'contentstrategy',
-  'Marketing': 'marketing',
-  'Growth': 'growth',
-  'Scrum': 'scrum',
-  'Agile': 'agile',
-  'Team': 'team',
-  'Workflow': 'workflow',
-  'Pinia': 'pinia',
-  'State Management': 'statemanagement',
-  'Web Development': 'webdevelopment',
-  'DevOps': 'devops',
-  'Production': 'production',
-  'Migración': 'migracion',
-  'Google': 'google',
-  'Architecture': 'architecture',
-  'Quality': 'quality',
-  'Components': 'components',
-  'Grid': 'grid',
-  'Layout': 'layout',
-  'Responsive Design': 'responsivedesign',
-  'Modern CSS': 'moderncss',
-  'Productivity': 'productivity',
-  'Lighthouse': 'lighthouse',
-  'Optimization': 'optimization',
-  // Nuevos tags agregados
-  'Angular': 'angular',
-  'React': 'react',
-  'TypeScript': 'typescript',
-  'Docker': 'docker',
-  'GraphQL': 'graphql',
-  'REST API': 'rest',
-  'WebAssembly': 'webassembly',
-  'PWA': 'pwa',
-  'Serverless': 'serverless',
-  'JAMstack': 'jamstack',
-  'Cypress': 'cypress',
-  'Core Web Vitals': 'corewebvitals',
-  'Microservicios': 'microservicios',
-  'Monolito': 'monolito',
-  'Backend': 'backend',
-  'Escalabilidad': 'escalabilidad',
-  'Contratación': 'contratacion',
-  'Desarrollo': 'desarrollo',
-  'Empresa': 'empresa',
-  'ROI': 'roi',
-  'Optimización': 'optimizacion',
-  'Progressive Web Apps': 'progressivewebapps',
-  'Service Workers': 'serviceworkers',
-  'Offline': 'offline',
-  'Mobile': 'mobile',
-  'CV': 'cv',
-  'ATS': 'ats',
-  'Trabajo': 'trabajo',
-  'Carrera': 'carrera',
-  'Recursos Humanos': 'recursoshumanos',
-  'Independiente': 'independiente',
-  'Negocio': 'negocio',
-  'Inteligencia Artificial': 'inteligenciaartificial',
-  'IA': 'ia',
-  'Machine Learning': 'machinelearning',
-  'Clientes': 'clients',
-  'Cómo Conseguir': 'como-conseguir',
-  'Cómo Ser': 'como-ser',
-  'Cómo Encontrar': 'como-encontrar',
-  'Salarios': 'salarios',
-  'Frontend vs Backend': 'frontend-backend',
-  'Por Qué Estudiarlo': 'por-que-estudiarlo',
-  'React vs Vue': 'react-vs-vue',
-  'Vue vs Angular': 'vue-vs-angular',
-  'Comparación': 'comparacion',
-  'Para Principiantes': 'para-principiantes',
-  'Desarrolladores': 'desarrolladores',
-  'Influencers': 'influencers',
-  'Mejores': 'mejores',
-  '2024': '2024',
-  'Por Qué Contratar': 'por-que-contratar',
-  'Desarrollador': 'desarrollador',
-  'Medios': 'medios',
-  'Guía Completa': 'guia-completa',
-  'Docker para Desarrolladores': 'docker-desarrolladores',
-  'WebAssembly Frontend': 'webassembly-frontend',
-  'Testing Frontend': 'testing-frontend',
-  'Performance Web': 'performance-web',
-  'Arquitectura': 'arquitectura',
-  'Calidad': 'calidad',
-  'Comunidad': 'comunidad',
-  'Contenedores': 'contenedores',
-  'E2E Testing': 'e2e',
-  'Cloud': 'cloud',
-  'Framework': 'framework',
-  'Frameworks': 'frameworks',
-  'Containers': 'containers',
-  'End-to-End': 'end-to-end',
-  'Testing E2E': 'testing-e2e',
-  'Cloud Computing': 'cloud-computing',
-  'AWS': 'aws',
-  'Azure': 'azure',
-  'Google Cloud': 'gcp',
-  'Kubernetes': 'kubernetes',
-  'Microservices': 'microservices',
-  'Monolith': 'monolith',
-  'Scalability': 'scalability',
-  'Infrastructure': 'infrastructure',
-  'CI/CD': 'cicd',
-  'Automation': 'automation',
-  'Monitoring': 'monitoring',
-  'Logging': 'logging',
-  'Security': 'security',
-  'Caching': 'caching',
-  'CDN': 'cdn',
-  'Load Balancing': 'load-balancing',
-  'Database': 'database',
-  'SQL': 'sql',
-  'NoSQL': 'nosql',
-  'MongoDB': 'mongodb',
-  'PostgreSQL': 'postgresql',
-  'MySQL': 'mysql',
-  'Redis': 'redis',
-  'Elasticsearch': 'elasticsearch',
-  'Decisiones Empresariales': 'decisionesempresariales',
-  'Conversión': 'conversion',
-  'UX': 'ux',
-  'Marketing Digital': 'marketingdigital'
-};
-
-function formatDate(date: Date): string {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-}
+const formatDate = (date: Date) =>
+  new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <Layout
-  title="Blog by Pablo Alcalde García | AI, LLMs, Frontend & SEO | Spain"
-  description="Technical articles about applied AI, LLMs, Ollama, frontend development with Vue.js, Nuxt and Astro, SEO and tech interviews. By Pablo Alcalde García, Software Engineer in Spain."
-  tags={["Pablo Alcalde García", "tech blog Spain", "artificial intelligence", "LLMs", "Ollama", "frontend development", "Vue.js", "Nuxt.js", "Astro", "SEO", "JavaScript", "TypeScript", "software engineer Spain"]}
+  title="Blog by Pablo Alcalde García | Applied AI, LLMs, Full-Stack & SEO"
+  description="Practical articles on applied AI, LLMs with Ollama, full-stack development and hiring AI engineers, by Pablo Alcalde García, AI Software Engineer in Spain."
+  tags={["Pablo Alcalde García", "applied AI", "LLMs", "Ollama", "AI software engineer", "full-stack", "hire AI engineer", "Spain"]}
   lang="en"
+  alternates={{ es: '/blog', en: '/en/blog' }}
 >
   <Header />
-  
+
   <main class="pt-24">
     <section class="section">
       <div class="container-custom">
-        <!-- Blog Hero -->
-        <div class="text-center mb-16">
+        <div class="text-center mb-14">
+          <p class="eyebrow mb-3">Blog</p>
           <h1 class="text-5xl md:text-6xl font-bold mb-4">
-            {t('blog.title')} <span class="gradient-text">{t('blog.titleHighlight')}</span>
+            Blog & <span class="gradient-text">Articles</span>
           </h1>
           <p class="text-xl text-gray-400 max-w-2xl mx-auto">
-            {t('blog.subtitle')}
+            Practical notes on applied AI, local LLMs, full-stack development and how to hire for them.
           </p>
-          
-          <!-- Aviso de idioma -->
-          <div class="mt-6 card inline-block bg-yellow-500/10 border-yellow-500/30">
-            <p class="text-sm text-yellow-400 flex items-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-              </svg>
-              Note: Articles are currently available in Spanish only. Full English translations coming soon!
-            </p>
-          </div>
         </div>
 
-        <!-- Filters -->
-        <div class="mb-12 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-          <div class="w-full md:w-auto md:min-w-[300px]">
-            <label for="category-filter" class="block text-sm font-medium text-gray-300 mb-2">
-              {t('blog.filters.title')}
-            </label>
-            <div class="relative">
-              <select 
-                id="category-filter"
-                class="w-full appearance-none bg-gray-800 border border-gray-700 text-white px-4 py-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 cursor-pointer hover:border-gray-600"
-              >
-                <option value="all">{t('blog.filters.all')} ({sortedPosts.length})</option>
-                {allCategories.map((category: string) => {
-                  const count = sortedPosts.filter(post => post.data.tags.includes(category)).length;
-                  const filterKey = categoryMap[category as keyof typeof categoryMap] || category.toLowerCase();
-                  return (
-                    <option value={category}>
-                      {t(`blog.filters.${filterKey}`) || category} ({count})
-                    </option>
-                  );
-                })}
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {posts.map((post) => (
+            <article class="card group flex flex-col">
+              <div class="flex flex-wrap gap-2 mb-4">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="text-xs px-3 py-1 bg-primary/15 text-primary rounded-full">{tag}</span>
+                ))}
               </div>
-            </div>
-          </div>
-          
-          <!-- Results counter -->
-          <div class="flex items-center gap-3">
-            <p id="results-count" class="text-gray-400 text-sm">
-              {t('blog.showingResults').replace('{count}', sortedPosts.length.toString())}
-            </p>
-          </div>
-        </div>
-
-        <!-- Articles Grid -->
-        <div id="articles-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {sortedPosts.map((post) => (
-            <article class="blog-post card group hover:scale-[1.02] transition-all duration-300" data-tags={post.data.tags.join(',')}>
-              <div class="mb-4">
-                <div class="flex flex-wrap gap-2 mb-3">
-                  {post.data.tags.map((tag) => (
-                    <span class="post-tag text-xs px-3 py-1 bg-primary/20 text-primary rounded-full">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h2 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
-                  <a href={`/en/blog/${post.slug}`}>
-                    {post.data.title}
-                  </a>
-                </h2>
-                <p class="text-gray-400 text-sm mb-3">
-                  {post.data.description}
-                </p>
-                <div class="flex items-center gap-2 text-gray-500 text-xs mb-4">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
-                  </svg>
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                </div>
+              <h2 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
+                <a href={`/en/blog/${post.slug}`}>{post.data.title}</a>
+              </h2>
+              <p class="text-gray-400 text-sm mb-4">{post.data.description}</p>
+              <div class="mt-auto flex items-center justify-between">
+                <time class="text-gray-500 text-xs font-mono" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <a href={`/en/blog/${post.slug}`} class="inline-flex items-center gap-2 text-primary text-sm hover:gap-3 transition-all">
+                  Read article <span aria-hidden="true">→</span>
+                </a>
               </div>
-              <a 
-                href={`/en/blog/${post.slug}`}
-                class="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all duration-300"
-              >
-                {t('blog.readMore')}
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </a>
             </article>
           ))}
         </div>
 
-        <!-- No results message -->
-        <div id="no-results" class="card text-center py-12 hidden">
-          <div class="mb-4 text-5xl">🔍</div>
-          <p class="text-gray-400 text-lg mb-2">
-            {t('blog.noResults')}
+        <div class="card text-center max-w-2xl mx-auto">
+          <p class="text-gray-300 mb-4">
+            There are {spanishCount} more articles on frontend, SEO, interviews and AI, currently available in Spanish only.
           </p>
-          <button id="reset-filters" class="mt-4 text-primary hover:text-secondary transition-colors">
-            {t('blog.filters.all')}
-          </button>
+          <a href="/blog" class="btn-outline" hreflang="es">Browse the Spanish blog</a>
         </div>
       </div>
     </section>
+
+    <CtaBanner source="blog-index" class="pb-16" />
   </main>
 
   <Footer />
   <FloatingButtons />
 </Layout>
-
-<script>
-  // Script mejorado para producción
-  (function() {
-    'use strict';
-    
-    // Función para inicializar cuando el DOM esté listo
-    function init() {
-      const categoryFilter = document.getElementById('category-filter');
-      const searchInput = document.getElementById('search-input');
-      const blogPosts = document.querySelectorAll('.blog-post');
-      const resultsCount = document.getElementById('results-count');
-      const noResults = document.getElementById('no-results');
-      const articlesGrid = document.getElementById('articles-grid');
-      const resetButton = document.getElementById('reset-filters');
-      
-      if (!blogPosts.length) return;
-      
-      // Textos de traducción
-      const lang = document.documentElement.lang || 'en';
-      const showingText = lang === 'es' ? 'Mostrando {count} artículos' : 'Showing {count} articles';
-
-      function filterPosts() {
-        const category = categoryFilter ? categoryFilter.value : 'all';
-        const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        let visibleCount = 0;
-        
-        blogPosts.forEach(function(post) {
-          const element = post;
-          const tags = element.dataset.tags ? element.dataset.tags.split(',') : [];
-          const title = element.dataset.title || '';
-          const description = element.dataset.description || '';
-          
-          // Filtrar por categoría
-          const matchesCategory = category === 'all' || tags.indexOf(category) !== -1;
-          
-          // Filtrar por búsqueda
-          const matchesSearch = searchTerm === '' || 
-            title.indexOf(searchTerm) !== -1 || 
-            description.indexOf(searchTerm) !== -1;
-          
-          if (matchesCategory && matchesSearch) {
-            element.style.display = 'block';
-            element.style.opacity = '1';
-            element.style.transform = 'scale(1)';
-            visibleCount++;
-          } else {
-            element.style.opacity = '0';
-            element.style.transform = 'scale(0.95)';
-            setTimeout(function() {
-              element.style.display = 'none';
-            }, 300);
-          }
-        });
-        
-        // Actualizar contador
-        if (resultsCount) {
-          resultsCount.textContent = showingText.replace('{count}', visibleCount.toString());
-        }
-        
-        // Mostrar/ocultar mensaje de sin resultados
-        if (noResults && articlesGrid) {
-          if (visibleCount === 0) {
-            articlesGrid.style.display = 'none';
-            noResults.classList.remove('hidden');
-          } else {
-            articlesGrid.style.display = 'grid';
-            noResults.classList.add('hidden');
-          }
-        }
-      }
-
-      // Event listeners
-      if (categoryFilter) {
-        categoryFilter.addEventListener('change', filterPosts);
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', filterPosts);
-      }
-
-      if (resetButton) {
-        resetButton.addEventListener('click', function() {
-          if (categoryFilter) {
-            categoryFilter.value = 'all';
-          }
-          if (searchInput) {
-            searchInput.value = '';
-          }
-          filterPosts();
-        });
-      }
-
-      // Estilos para transiciones
-      blogPosts.forEach(function(post) {
-        post.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        post.style.opacity = '1';
-        post.style.transform = 'scale(1)';
-      });
-
-      // Inicializar
-      filterPosts();
-    }
-    
-    // Inicializar cuando el DOM esté listo
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-</script>

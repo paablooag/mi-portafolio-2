@@ -1,101 +1,38 @@
-# 🌐 Sistema de Traducción de Blogs
+# Sistema de traducción (ES / EN)
 
-## Estado Actual
+## Textos de la interfaz
 
-Actualmente, los artículos del blog están disponibles **solo en español**. En la versión inglesa (`/en/blog`), se muestra un aviso indicando que los artículos están en español.
+Todos los textos de las secciones (hero, experiencia, habilidades, proyectos, formación, contacto, CTAs, footer…)
+viven en dos ficheros con **las mismas claves**:
 
-## Opciones para Traducir los Blogs
+- `src/locales/es.json`
+- `src/locales/en.json`
 
-### Opción 1: Script de Traducción Automática (INCLUIDO)
+Los componentes leen el idioma de la URL (`/en/...` = inglés, el resto = español) con `useTranslations()`.
+Si añades una clave, añádela en los dos ficheros: si falta, `t()` devuelve la propia clave y se vería en pantalla.
 
-He creado un script que usa **LibreTranslate** (API pública gratuita) para traducir automáticamente los blogs.
+Datos de contacto (teléfono, email, WhatsApp, endpoint del formulario) están centralizados en `src/utils/contact.ts`.
 
-#### Cómo usar:
+## Blog
 
-```bash
-npm run translate:blogs
-```
+| Idioma | Carpeta | URL |
+|---|---|---|
+| Español | `src/content/blog/` | `/blog/<slug>` |
+| Inglés | `src/content/blog-en/` | `/en/blog/<slug>` |
 
-#### ⚠️ ADVERTENCIAS:
-- **La traducción automática puede tener errores**, especialmente en contenido técnico
-- El proceso puede tomar **varios minutos** (tiene delays para no sobrecargar la API gratuita)
-- **REVISA TODAS LAS TRADUCCIONES** antes de publicar
-- La API gratuita tiene límites, puede que no traduzca todo de una vez
+Para traducir un artículo:
 
-#### Qué hace el script:
-1. Lee todos los archivos `.md` de `src/content/blog/`
-2. Traduce título, descripción y contenido
-3. Guarda las versiones traducidas en `src/content/blog-en/`
+1. Copia `src/content/blog/<slug>.md` a `src/content/blog-en/<slug>.md` **con el mismo nombre de archivo**.
+2. Traduce `title`, `description`, `tags` y el contenido. Los enlaces internos a la home deben ser `/en#contacto`.
+3. Listo: el selector de idioma, `hreflang`, los sitemaps y el listado `/en/blog` lo detectan automáticamente.
 
-### Opción 2: Traducción Manual (RECOMENDADO)
+Un artículo **sin** traducción no se publica bajo `/en/`; el selector de idioma envía a `/en/blog` y los
+sitemaps no anuncian alternativa en inglés (así no se generan URLs que devuelvan 404).
 
-Para mejor calidad, especialmente en artículos técnicos:
+Estado actual: todos los artículos están en español y los 3 más recientes (los orientados a contratación de
+perfiles de IA) tienen traducción al inglés.
 
-1. Crea carpeta `src/content/blog-en/`
-2. Copia los artículos que quieras traducir
-3. Traduce manualmente el contenido
-4. Actualiza las referencias en los archivos
+## Script de traducción automática (opcional)
 
-### Opción 3: API de Traducción Premium
-
-Para mejor calidad, considera usar:
-
-- **DeepL API** (plan gratuito: 500,000 caracteres/mes)
-- **Google Cloud Translation API** (de pago, muy buena calidad)
-
-### Opción 4: Mantener Solo en Español
-
-Si tu audiencia principal es hispanohablante, puedes:
-- Mantener los blogs solo en español
-- El aviso en inglés ya está implementado
-- Es una solución válida y honesta
-
-## Estructura de Archivos
-
-```
-src/content/
-├── blog/          # Blogs en español (actual)
-│   ├── articulo-1.md
-│   └── articulo-2.md
-└── blog-en/       # Blogs en inglés (crear)
-    ├── article-1.md
-    └── article-2.md
-```
-
-## Para Implementar Traducciones Manuales
-
-Si decides traducir manualmente:
-
-1. Crea la carpeta:
-```bash
-mkdir src/content/blog-en
-```
-
-2. Copia y traduce cada archivo manualmente
-
-3. Actualiza `src/content/config.ts` para incluir ambas colecciones:
-```typescript
-const blog = defineCollection({
-  type: 'content',
-  schema: blogSchema,
-});
-
-const blogEn = defineCollection({
-  type: 'content', 
-  schema: blogSchema,
-});
-
-export const collections = { blog, 'blog-en': blogEn };
-```
-
-4. Actualiza las páginas para usar la colección correcta según el idioma
-
-## Recomendación
-
-Para un portafolio profesional, yo recomendaría:
-1. **Traducir manualmente** los 3-5 artículos más importantes
-2. **Dejar el resto en español** con el aviso actual
-3. **Ir traduciendo gradualmente** según tengas tiempo
-
-La calidad es más importante que la cantidad. Es mejor tener pocos artículos bien traducidos que muchos con traducciones automáticas de baja calidad.
-
+`npm run translate:blogs` traduce los artículos con LibreTranslate y guarda el resultado en `src/content/blog-en/`.
+La traducción automática de contenido técnico necesita revisión humana antes de publicarse.

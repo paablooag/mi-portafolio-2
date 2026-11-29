@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Profiles from '../components/Profiles.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
@@ -11,17 +12,17 @@ import Blog from '../components/Blog.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import FloatingButtons from '../components/FloatingButtons.astro';
-import '../styles/global.css';
 ---
 
 <Layout
-  title="Pablo Alcalde García - Software Engineer | IA & Full-Stack | Granada"
-  description="Software Engineer especializado en IA aplicada, LLMs y desarrollo full-stack. Actualmente en UST desarrollando soluciones con Ollama, FastAPI y Astro. Anteriormente Frontend Developer en Wegow."
-  tags={["software engineer", "IA aplicada", "LLMs", "Ollama", "FastAPI", "Astro", "Vue.js", "Nuxt.js", "Granada", "UST", "full-stack"]}
+  title="Pablo Alcalde García - AI Software Engineer | IA aplicada & Full-Stack | Granada"
+  description="AI Software Engineer y desarrollador full-stack en Granada. IA aplicada con LLMs y Ollama, Astro, Nuxt y FastAPI. ¿Buscas este perfil? Llámame al 687 361 991 o pide que te llame."
+  tags={["AI software engineer", "IA aplicada", "LLMs", "Ollama", "FastAPI", "Astro", "Vue.js", "Nuxt.js", "Granada", "UST", "full-stack", "contratar desarrollador"]}
 >
   <Header />
   <main>
     <Hero />
+    <Profiles />
     <About />
     <Experience />
     <Skills />
@@ -33,4 +34,3 @@ import '../styles/global.css';
   <Footer />
   <FloatingButtons />
 </Layout>
-

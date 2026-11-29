@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingButtons from '../../components/FloatingButtons.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
 
 const project = {
   title: "Tu Carta en Digital",
@@ -241,26 +242,7 @@ const project = {
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="section bg-dark-lighter">
-      <div class="container-custom">
-        <div class="card bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30 text-center max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-6">¿Necesitas una plataforma similar?</h2>
-          <p class="text-xl text-gray-300 mb-8 leading-relaxed">
-            Puedo ayudarte a desarrollar una plataforma web personalizada para tu sector. 
-            Con experiencia en desarrollo full-stack y soluciones escalables.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/#contacto" class="btn-primary">
-              Hablemos de tu proyecto
-            </a>
-            <a href="/proyectos" class="btn-outline">
-              Ver más proyectos
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <CtaBanner source="project-tucarta" class="pb-20" />
   </main>
 
   <Footer />

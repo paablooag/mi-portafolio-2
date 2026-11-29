@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingButtons from '../../components/FloatingButtons.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
 import { getCollection } from 'astro:content';
 import { getLangFromUrl, useTranslations } from '../../utils/i18n';
 
@@ -197,6 +198,13 @@ const categoryMap: Record<string, string> = {
   'Marketing Digital': 'marketingdigital'
 };
 
+// t() devuelve la propia clave si no hay traducción: en ese caso se muestra la etiqueta original
+function filterLabel(filterKey: string, category: string): string {
+  const key = `blog.filters.${filterKey}`;
+  const label = t(key);
+  return label === key ? category : label;
+}
+
 function formatDate(date: Date): string {
   return new Date(date).toLocaleDateString('es-ES', {
     year: 'numeric',
@@ -302,7 +310,7 @@ function formatDate(date: Date): string {
                     const filterKey = categoryMap[category as keyof typeof categoryMap] || category.toLowerCase().replace(/\s+/g, '');
                     return (
                       <option value={category}>
-                        {t(`blog.filters.${filterKey}`) || category} ({count})
+                        {filterLabel(filterKey, category)} ({count})
                       </option>
                     );
                   })}
@@ -408,6 +416,7 @@ function formatDate(date: Date): string {
         </div>
       </div>
     </section>
+    <CtaBanner source="blog-index" class="pb-16" />
   </main>
 
   <Footer />

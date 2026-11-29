@@ -1,0 +1,35 @@
+---
+// "Perfiles que puedo cubrir": sección pensada para que reclutadores y empresas se identifiquen con una necesidad.
+import { getLangFromUrl, useTranslations, localizeUrl } from '../utils/i18n';
+import { telHref } from '../utils/contact';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const items = t('profiles.items') as unknown as { icon: string; title: string; text: string }[];
+---
+
+<section id="perfiles" class="section">
+  <div class="container-custom">
+    <p class="eyebrow text-center mb-3">{t('hero.role')}</p>
+    <h2 class="section-title">
+      {t('profiles.title')} <span class="gradient-text">{t('profiles.titleHighlight')}</span>
+    </h2>
+    <p class="section-lead">{t('profiles.subtitle')}</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {items.map((item, i) => (
+        <article class="card flex flex-col group">
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-4xl" aria-hidden="true">{item.icon}</span>
+            <span class="font-mono text-xs text-gray-600">0{i + 1}</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">{item.text}</p>
+          <a href={telHref} class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all" data-cta={`profile-${i + 1}-call`}>
+            {t('profiles.cta')} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

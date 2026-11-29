@@ -2,27 +2,28 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import Profiles from '../../components/Profiles.astro';
 import About from '../../components/About.astro';
 import Experience from '../../components/Experience.astro';
 import Skills from '../../components/Skills.astro';
 import Education from '../../components/Education.astro';
-import Blog from '../../components/Blog.astro';
 import Projects from '../../components/Projects.astro';
+import Blog from '../../components/Blog.astro';
 import Contact from '../../components/Contact.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingButtons from '../../components/FloatingButtons.astro';
-import '../../styles/global.css';
 ---
 
 <Layout
-  title="Pablo Alcalde García - Software Engineer | AI & Full-Stack | Granada"
-  description="Software Engineer specialized in applied AI, LLMs and full-stack development with Astro and FastAPI. Currently at UST building AI pipelines with Ollama. Previously Frontend Developer at Wegow."
-  tags={["software engineer", "applied AI", "LLMs", "Ollama", "FastAPI", "Astro", "Vue.js", "Nuxt.js", "Granada", "UST", "full-stack developer"]}
+  title="Pablo Alcalde García - AI Software Engineer | Applied AI & Full-Stack | Spain"
+  description="AI Software Engineer and full-stack developer based in Granada, Spain. Applied AI with LLMs and Ollama, Astro, Nuxt and FastAPI. Looking for this profile? Call +34 687 361 991 or ask me to call you."
+  tags={["AI software engineer", "applied AI", "LLMs", "Ollama", "FastAPI", "Astro", "Vue.js", "Nuxt.js", "Granada", "UST", "full-stack developer", "hire developer Spain"]}
   lang="en"
 >
   <Header />
   <main>
     <Hero />
+    <Profiles />
     <About />
     <Experience />
     <Skills />
@@ -34,4 +35,3 @@ import '../../styles/global.css';
   <Footer />
   <FloatingButtons />
 </Layout>
-

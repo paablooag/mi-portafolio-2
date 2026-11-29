@@ -8,6 +8,9 @@ export const GET: APIRoute = async ({ site }) => {
   const blogPosts = await getCollection('blog', ({ data }) => {
     return data.draft !== true;
   });
+  // Solo se anuncian URLs en inglés de los artículos que tienen traducción real
+  const enPosts = await getCollection('blog-en', ({ data }) => data.draft !== true);
+  const enSlugs = new Set(enPosts.map((p) => p.slug));
 
   // Páginas estáticas principales (español es el idioma por defecto)
   const staticPages = [
@@ -87,13 +90,15 @@ export const GET: APIRoute = async ({ site }) => {
     priority: '0.8',
     'xhtml:link': [
       { rel: 'alternate', hreflang: 'es', href: `${baseUrl}/blog/${post.slug}` },
-      { rel: 'alternate', hreflang: 'en', href: `${baseUrl}/en/blog/${post.slug}` },
+      ...(enSlugs.has(post.slug)
+        ? [{ rel: 'alternate', hreflang: 'en', href: `${baseUrl}/en/blog/${post.slug}` }]
+        : []),
       { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl}/blog/${post.slug}` }
     ]
   }));
 
-  // Posts del blog en inglés
-  const blogPostsEn = blogPosts.map((post) => ({
+  // Posts del blog en inglés: solo los que tienen traducción real
+  const blogPostsEn = enPosts.map((post) => ({
     loc: `${baseUrl}/en/blog/${post.slug}`,
     lastmod: post.data.pubDate.toISOString(),
     changefreq: 'monthly',

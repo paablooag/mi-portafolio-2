@@ -4,16 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#3b82f6',
-        secondary: '#8b5cf6',
-        dark: '#0f172a',
-        'dark-lighter': '#1e293b',
+        primary: '#38bdf8',
+        secondary: '#a78bfa',
+        accent: '#34d399',
+        dark: '#070b14',
+        'dark-lighter': '#0e1526',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
   plugins: [],
 }
-

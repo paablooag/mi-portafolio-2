@@ -1,40 +1,57 @@
 ---
+import { getCollection } from 'astro:content';
 import { languages, getLangFromUrl } from '../utils/i18n';
 
 const currentLang = getLangFromUrl(Astro.url);
-// Obtener la ruta sin el prefijo de idioma
+
+// Ruta sin prefijo de idioma
 let currentPath = Astro.url.pathname;
 if (currentLang === 'en') {
-  currentPath = currentPath.replace(/^\/en/, '') || '/';
+  currentPath = currentPath.replace(/^\/en(?=\/|$)/, '') || '/';
 }
+currentPath = currentPath.replace(/\/+$/, '') || '/';
+
+// Los artículos del blog solo existen en inglés si hay traducción en blog-en.
+// Si no existe, se envía al listado en inglés en lugar de a un 404.
+const enPosts = await getCollection('blog-en', ({ data }) => data.draft !== true);
+const enSlugs = new Set(enPosts.map((p) => p.slug));
+const blogSlug = currentPath.match(/^\/blog\/([^/]+)\/?$/)?.[1];
+
+const hrefFor = (lang: string) => {
+  if (lang === 'es') return currentPath;
+  // Solo existen en inglés: home, índice del blog y artículos con traducción.
+  if (currentPath === '/') return '/en';
+  if (currentPath === '/blog') return '/en/blog';
+  if (blogSlug) return enSlugs.has(blogSlug) ? `/en${currentPath}` : '/en/blog';
+  return '/en';
+};
 ---
 
 <div class="language-selector relative">
-  <button 
-    id="lang-btn" 
-    class="flex items-center gap-2 px-3 py-2 rounded-lg bg-dark-lighter hover:bg-dark-lighter/80 transition-all duration-300 border border-gray-700 hover:border-primary"
-    aria-label="Seleccionar idioma"
+  <button
+    data-lang-btn
+    class="flex items-center gap-2 px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 border border-white/10 hover:border-primary"
+    aria-label={currentLang === 'es' ? 'Seleccionar idioma' : 'Select language'}
+    aria-haspopup="true"
   >
-    <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
     </svg>
     <span class="text-sm font-medium text-gray-300 uppercase">{currentLang}</span>
-    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-    </svg>
   </button>
 
-  <div 
-    id="lang-menu" 
-    class="absolute right-0 mt-2 w-40 rounded-lg bg-dark border border-gray-700 shadow-xl opacity-0 invisible transition-all duration-300 z-50"
+  <div
+    data-lang-menu
+    class="absolute right-0 mt-2 w-40 rounded-xl bg-dark-lighter border border-white/10 shadow-xl opacity-0 invisible transition-all duration-300 z-50 overflow-hidden"
   >
     {Object.entries(languages).map(([lang, label]) => (
       <a
-        href={lang === 'es' ? currentPath : `/${lang}${currentPath}`}
-        class={`block px-4 py-3 text-sm transition-colors duration-200 first:rounded-t-lg last:rounded-b-lg ${
+        href={hrefFor(lang)}
+        hreflang={lang}
+        class={`block px-4 py-3 text-sm transition-colors duration-200 ${
           lang === currentLang
             ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-gray-300 hover:bg-dark-lighter hover:text-white'
+            : 'text-gray-300 hover:bg-white/5 hover:text-white'
         }`}
         data-lang={lang}
       >
@@ -48,28 +65,23 @@ if (currentLang === 'en') {
 </div>
 
 <script>
-  const langBtn = document.getElementById('lang-btn');
-  const langMenu = document.getElementById('lang-menu');
+  document.querySelectorAll('.language-selector').forEach((root) => {
+    const btn = root.querySelector("[data-lang-btn]") as HTMLElement | null;
+    const menu = root.querySelector("[data-lang-menu]") as HTMLElement | null;
+    const show = (open: boolean) => {
+      menu?.classList.toggle('opacity-0', !open);
+      menu?.classList.toggle('invisible', !open);
+      menu?.classList.toggle('opacity-100', open);
+      menu?.classList.toggle('visible', open);
+    };
 
-  langBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    langMenu?.classList.toggle('opacity-0');
-    langMenu?.classList.toggle('invisible');
-    langMenu?.classList.toggle('opacity-100');
-    langMenu?.classList.toggle('visible');
-  });
-
-  // Cerrar al hacer click fuera
-  document.addEventListener('click', (e) => {
-    if (!langMenu?.contains(e.target as Node) && !langBtn?.contains(e.target as Node)) {
-      langMenu?.classList.add('opacity-0', 'invisible');
-      langMenu?.classList.remove('opacity-100', 'visible');
-    }
-  });
-
-  // Prevenir que el menú se cierre al hacer click dentro
-  langMenu?.addEventListener('click', (e) => {
-    e.stopPropagation();
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(menu?.classList.contains('invisible') ?? false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) show(false);
+    });
   });
 </script>
 
@@ -78,4 +90,3 @@ if (currentLang === 'en') {
     @apply inline-block;
   }
 </style>
-

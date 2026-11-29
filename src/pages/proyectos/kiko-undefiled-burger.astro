@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingButtons from '../../components/FloatingButtons.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
 
 const project = {
   title: "Kiko Undefiled Burger",
@@ -191,26 +192,7 @@ const project = {
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="section">
-      <div class="container-custom">
-        <div class="card bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30 text-center max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-6">¿Necesitas un sitio web similar?</h2>
-          <p class="text-xl text-gray-300 mb-8 leading-relaxed">
-            Puedo ayudarte a crear un sitio web profesional y optimizado para tu negocio. 
-            Con experiencia en SEO local y desarrollo de sitios web comerciales.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/#contacto" class="btn-primary">
-              Hablemos de tu proyecto
-            </a>
-            <a href="/proyectos" class="btn-outline">
-              Ver más proyectos
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <CtaBanner source="project-kiko" class="pb-20" />
   </main>
 
   <Footer />

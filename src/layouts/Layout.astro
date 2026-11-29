@@ -13,6 +13,8 @@ interface Props {
   author?: string;
   tags?: string[];
   lang?: string;
+  /** Rutas alternativas por idioma. Si se omite, se deducen de la URL. null = no existe traduccion. */
+  alternates?: { es?: string | null; en?: string | null };
 }
 
 const currentLang = getLangFromUrl(Astro.url);
@@ -29,11 +31,27 @@ const {
   modifiedTime,
   author = "Pablo Alcalde García",
   tags = ["software engineer", "IA aplicada", "LLMs", "Ollama", "FastAPI", "Astro", "Vue.js", "Nuxt.js", "Granada", "UST", "full-stack developer"],
-  lang = currentLang
+  lang = currentLang,
+  alternates
 } = Astro.props;
 
 const canonicalURL = new URL(url, Astro.site);
 const imageURL = new URL(image, Astro.site);
+
+// Ruta sin prefijo de idioma (solo si empieza por /en/ o es exactamente /en)
+const barePath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+// Solo la home y el índice del blog existen en ambos idiomas. El resto de páginas
+// declaran sus alternativas explícitamente (prop `alternates`) o no declaran ninguna,
+// para no anunciar URLs en inglés que devolverían 404.
+const hasEnglishTwin = barePath === "/" || barePath === "/blog";
+const esPath = alternates && "es" in alternates ? alternates.es : hasEnglishTwin ? barePath : null;
+const enPath =
+  alternates && "en" in alternates
+    ? alternates.en
+    : hasEnglishTwin
+      ? (barePath === "/" ? "/en" : `/en${barePath}`)
+      : null;
+const SITE = "https://pabloalcalde.dev";
 ---
 
 <!doctype html>
@@ -47,7 +65,7 @@ const imageURL = new URL(image, Astro.site);
     <link rel="icon" type="image/png" sizes="64x64" href="/logo-png-negro.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="/logo-png-negro.png" />
     <link rel="apple-touch-icon" href="/logo-png-negro.png" />
-    <meta name="theme-color" content="#3b82f6" />
+    <meta name="theme-color" content="#070b14" />
     
     <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -68,9 +86,9 @@ const imageURL = new URL(image, Astro.site);
     
     <!-- Language -->
     <meta name="language" content={lang === 'es' ? 'Spanish' : 'English'} />
-    <link rel="alternate" hreflang="es" href={`https://pabloalcalde.dev${Astro.url.pathname.replace('/en', '')}`} />
-    <link rel="alternate" hreflang="en" href={`https://pabloalcalde.dev/en${Astro.url.pathname.replace('/en', '')}`} />
-    <link rel="alternate" hreflang="x-default" href={`https://pabloalcalde.dev${Astro.url.pathname.replace('/en', '')}`} />
+    {esPath && <link rel="alternate" hreflang="es" href={`${SITE}${esPath}`} />}
+    {enPath && <link rel="alternate" hreflang="en" href={`${SITE}${enPath}`} />}
+    {(esPath || enPath) && <link rel="alternate" hreflang="x-default" href={`${SITE}${esPath || enPath}`} />}
     <meta name="geo.region" content="ES-AN" />
     <meta name="geo.placename" content="Granada" />
     <meta name="geo.position" content="37.1773;-3.5986" />
@@ -112,6 +130,7 @@ const imageURL = new URL(image, Astro.site);
     <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
     <link rel="preconnect" href="https://www.ust.com" />
     <link rel="preconnect" href="https://www.linkedin.com" />
     
@@ -126,7 +145,16 @@ const imageURL = new URL(image, Astro.site);
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Pablo Alcalde García",
-      "jobTitle": "Software Engineer",
+      "jobTitle": "AI Software Engineer",
+      "email": "mailto:pablooalcaldegarcia@gmail.com",
+      "telephone": "+34687361991",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "hiring",
+        "telephone": "+34687361991",
+        "email": "pablooalcaldegarcia@gmail.com",
+        "availableLanguage": ["Spanish", "English"]
+      },
       "description": "Software Engineer especializado en IA aplicada, LLMs y desarrollo full-stack con Astro y FastAPI. Actualmente en UST automatizando procesos con Ollama y modelos de lenguaje.",
       "url": "https://pabloalcalde.dev",
       "image": "https://pabloalcalde.dev/og-image.svg",

@@ -16,12 +16,11 @@ const isEnUrl = requestedUrl.startsWith('/en/');
 let suggestedUrls: string[] = [];
 if (isBlogUrl) {
   // Si es una URL de blog mal escrita, sugerir algunos blogs populares
+  // (estos artículos existen tanto en español como en inglés)
   suggestedUrls = [
-    '/blog/javascript-moderno-2024',
-    '/blog/vue-testing-jest',
-    '/blog/nuxt-modules-esenciales',
-    '/blog/tailwind-tips-avanzados',
-    '/blog/core-web-vitals-guia'
+    '/blog/que-hace-un-ai-software-engineer',
+    '/blog/automatizar-test-plans-con-llms',
+    '/blog/checklist-contratar-desarrollador-fullstack-ia'
   ];
 }
 ---
@@ -113,6 +112,12 @@ if (isBlogUrl) {
             </svg>
             {lang === 'es' ? 'Contacto' : 'Contact'}
           </a>
+        </div>
+
+        <!-- CTA de contacto -->
+        <div class="mt-10 card border-primary/30 text-left sm:text-center">
+          <p class="font-semibold mb-3">{t('cta.title')}</p>
+          <a href="tel:+34687361991" class="btn-call" data-cta="404-call">{t('cta.call')}</a>
         </div>
 
         <!-- Enlaces útiles -->

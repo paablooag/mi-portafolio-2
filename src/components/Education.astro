@@ -1,45 +1,31 @@
 ---
 import { getLangFromUrl, useTranslations } from '../utils/i18n';
 
+type Item = { degree: string; institution: string; period: string; icon: string };
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const education = [
-  {
-    institution: "Escuela Arte Granada (EAG)",
-    degree: "Grado Superior Técnico en Desarrollo de Aplicaciones Multiplataforma (TDAM)",
-    period: "Septiembre 2022 - Junio 2025",
-    icon: "🎓"
-  },
-  {
-    institution: "Udemy",
-    degree: "Máster en SEO y SEM, Marketing/Gestión de marketing",
-    period: "Septiembre 2025 - Octubre 2025",
-    icon: "📚"
-  },
-];
+const items = t('education.items') as unknown as Item[];
 ---
 
 <section id="educacion" class="section">
   <div class="container-custom">
-    <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+    <p class="eyebrow text-center mb-3">04 / {t('education.title')}</p>
+    <h2 class="section-title mb-14">
       <span class="gradient-text">{t('education.title')}</span> {t('education.titleHighlight')}
     </h2>
-    
-    <div class="max-w-4xl mx-auto space-y-6">
-      {education.map((edu) => (
-        <div class="card hover:scale-[1.02] transition-transform duration-300">
-          <div class="flex items-start gap-4">
-            <div class="text-5xl">{edu.icon}</div>
-            <div class="flex-1">
-              <h3 class="text-xl font-bold text-white mb-1">{edu.degree}</h3>
-              <p class="text-lg text-primary font-semibold mb-2">{edu.institution}</p>
-              <p class="text-gray-400 text-sm">{edu.period}</p>
-            </div>
+
+    <div class="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+      {items.map((edu) => (
+        <div class="card flex items-start gap-4">
+          <div class="text-4xl shrink-0" aria-hidden="true">{edu.icon}</div>
+          <div>
+            <h3 class="text-lg font-bold text-white mb-1 leading-snug">{edu.degree}</h3>
+            <p class="text-primary font-semibold">{edu.institution}</p>
+            {edu.period && <p class="text-gray-500 text-sm font-mono mt-1">{edu.period}</p>}
           </div>
         </div>
       ))}
     </div>
   </div>
 </section>
-

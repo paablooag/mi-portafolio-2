@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingButtons from '../components/FloatingButtons.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 
 const projects = [
   {
@@ -183,26 +184,7 @@ const projects = [
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="section">
-      <div class="container-custom">
-        <div class="card bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30 text-center max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-6">¿Tienes un proyecto en mente?</h2>
-          <p class="text-xl text-gray-300 mb-8 leading-relaxed">
-            Estoy disponible para nuevos proyectos. Trabajemos juntos para crear 
-            algo increíble que destaque en el mercado y genere resultados reales.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/#contacto" class="btn-primary">
-              Hablemos de tu proyecto
-            </a>
-            <a href="/#experiencia" class="btn-outline">
-              Ver mi experiencia
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <CtaBanner source="projects-index" class="pb-20" />
   </main>
 
   <Footer />

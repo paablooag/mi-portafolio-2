@@ -6,73 +6,234 @@
     "skills": "Skills",
     "projects": "Projects",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "call": "Call me"
   },
   "hero": {
+    "badge": "Available for new projects and roles",
     "greeting": "Hi, I'm",
     "name": "Pablo Alcalde",
-    "role": "Software Engineer | AI & Full-Stack",
+    "role": "AI Software Engineer · Full-Stack",
     "location": "📍 Granada, Andalusia, Spain",
-    "description": "Software Engineer specialized in <span class='text-primary font-semibold'>Applied AI</span>, <span class='text-primary font-semibold'>LLMs</span> and full-stack development with Astro and FastAPI. Currently working at",
+    "description": "I help companies bring <span class='text-primary font-semibold'>applied AI</span> and <span class='text-primary font-semibold'>LLMs</span> into real products and processes, with full-stack development in Astro, Nuxt and FastAPI. Currently working at",
     "company": "UST",
     "cta": {
-      "contact": "Contact me",
+      "call": "Call me now",
+      "form": "Request a call",
       "experience": "View experience"
-    }
+    },
+    "stats": [
+      {
+        "value": "UST",
+        "label": "AI Software Engineer"
+      },
+      {
+        "value": "Ollama",
+        "label": "Local, private LLMs"
+      },
+      {
+        "value": "SSR",
+        "label": "Nuxt and technical SEO"
+      },
+      {
+        "value": "FastAPI",
+        "label": "Backend and APIs"
+      }
+    ]
   },
   "about": {
     "title": "About",
     "titleHighlight": "me",
-    "greeting": "Hello! 👋",
-    "paragraph1": "I'm Pablo, a Software Engineer at <strong class='text-white'>UST</strong> where I build <strong class='text-white'>AI and LLM-driven solutions</strong> to automate Test Plan generation and validation, using <strong class='text-white'>Ollama</strong>, <strong class='text-white'>FastAPI</strong> and <strong class='text-white'>Astro</strong>.",
-    "paragraph2": "Previously, I worked as a Frontend Developer at Wegow, leading the platform's frontend for 5 months with Vue.js and Nuxt.js, focusing on SEO and performance.",
-    "paragraph3": "I'm passionate about the intersection of software engineering and artificial intelligence. I'm always looking to optimize pipelines, improve code quality, and explore new technologies that create real impact.",
-    "cards": {
-      "experience": {
-        "title": "Experience",
-        "description": "Software Engineer at <a href='https://www.ust.com' target='_blank' rel='noopener noreferrer' class='text-primary hover:text-secondary transition-colors duration-300'>UST</a>, building AI pipelines with LLMs and Ollama. Previously Frontend Developer at Wegow."
+    "greeting": "Hi there 👋",
+    "paragraph1": "I'm Pablo, an <strong class='text-white'>AI Software Engineer</strong> at <strong class='text-white'>UST</strong>, where I work on a project for Telefónica automating the creation and execution of <strong class='text-white'>Test Plans</strong> with <strong class='text-white'>LLMs</strong> and <strong class='text-white'>Ollama</strong>.",
+    "paragraph2": "Before that I was a Frontend Developer & SEO Specialist at Wegow, where I led the front-end of the main website and the backoffice for five months with Vue.js and Nuxt.js.",
+    "paragraph3": "My profile combines systems integration, process optimisation and practical use of AI to improve software quality. If you need someone who understands both the code and the business, let's talk.",
+    "highlights": [
+      {
+        "icon": "🤖",
+        "title": "Applied AI",
+        "text": "LLMs, prompt engineering and local models with Ollama to generate, validate and manage testing artefacts."
       },
-      "education": {
-        "title": "Education",
-        "description": "Higher Technician in Multi-platform Application Development (EAG) + certifications in SEO, Agile, and Cybersecurity."
+      {
+        "icon": "⚙️",
+        "title": "Full-stack",
+        "text": "Frontend with Astro, Vue and Nuxt; backend with FastAPI and Flask; deployment with Docker and CI/CD."
       },
-      "methodologies": {
-        "title": "Methodologies",
-        "description": "Experience in SCRUM and Agile, working with tools like Jira, Taiga, Git and Slack in multidisciplinary teams."
+      {
+        "icon": "📈",
+        "title": "SEO and performance",
+        "text": "SSR, metadata, clean routes and conversion tracking so the website loads, ranks and converts."
       },
-      "learning": {
-        "title": "Continuous Learning",
-        "description": "Committed to constant learning in AI, prompt engineering, and the latest web and backend development technologies."
+      {
+        "icon": "🧭",
+        "title": "Process and teams",
+        "text": "Agile methodologies, Jira and Taiga, and smooth communication with marketing, sales and product."
       }
-    }
+    ]
   },
   "experience": {
     "title": "Professional",
-    "titleHighlight": "Experience"
+    "titleHighlight": "Experience",
+    "current": "Current",
+    "items": [
+      {
+        "company": "UST",
+        "url": "https://www.ust.com",
+        "position": "AI Software Engineer",
+        "period": "February 2026 - Present",
+        "location": "Granada, Andalusia, Spain",
+        "current": true,
+        "description": [
+          "Project for Telefónica: development and maintenance of the client orchestration system and of Agora, a network test automation platform.",
+          "Automation of the creation and execution of Test Plans to improve operational efficiency and reduce manual effort.",
+          "LLM-based solutions that generate, validate and manage unit tests, Test Cases and Test Plans, and that analyse errors and generate technical documentation.",
+          "Quantised models run locally with Ollama for flexibility and privacy; prompt engineering, result evaluation and pipeline optimisation.",
+          "On Agora: multi-device executions with concurrency control, Jenkins integration, regression test selection, an admin dashboard and an XML to RESTCONF converter.",
+          "Docker deployments, CI/CD pipelines, secure HTTPS communication and error monitoring. Stack: Astro, Nuxt, FastAPI and Flask."
+        ]
+      },
+      {
+        "company": "Wegow",
+        "url": "https://wegow.com",
+        "position": "Frontend Developer & SEO Specialist",
+        "period": "November 2024 - February 2026",
+        "location": "Granada, Andalusia, Spain",
+        "current": false,
+        "description": [
+          "User-facing interfaces and internal backoffice tools with Vue.js and Nuxt.js.",
+          "SEO and performance improvements with server-side rendering (SSR) in Nuxt, contributing to organic traffic growth and better indexing.",
+          "Owner of the front-end of the main site and the backoffice for five months, coordinating with marketing, sales and affiliates.",
+          "Tracking pixels for Meta, TikTok and other platforms to optimise campaigns and conversion tracking.",
+          "Integration of Stay22 for accommodation, increasing platform profitability and conversion to sales.",
+          "Task and workflow management with Jira and Taiga in agile, cross-functional teams."
+        ]
+      },
+      {
+        "company": "BuyBack s.l.",
+        "url": null,
+        "position": "Full Stack Developer",
+        "period": "February 2024 - May 2024 · Internship",
+        "location": "Granada, Andalusia, Spain",
+        "current": false,
+        "description": [
+          "Full stack development of web applications.",
+          "Implementation of frontend and backend features.",
+          "Teamwork on project development."
+        ]
+      }
+    ]
   },
   "skills": {
     "title": "Technical",
     "titleHighlight": "Skills",
-    "frontend": "Frontend",
-    "backend": "Backend",
-    "tools": "Tools",
-    "seo": "SEO & Marketing"
+    "groups": {
+      "frontend": {
+        "title": "Frontend",
+        "items": [
+          "Vue.js",
+          "Nuxt.js",
+          "Astro",
+          "JavaScript",
+          "HTML5",
+          "CSS3 · Tailwind",
+          "Responsive design"
+        ]
+      },
+      "ai": {
+        "title": "AI & Backend",
+        "items": [
+          "LLMs / Generative AI",
+          "Ollama",
+          "Prompt engineering",
+          "Result evaluation",
+          "FastAPI",
+          "Flask",
+          "Python"
+        ]
+      },
+      "tools": {
+        "title": "Tools & Processes",
+        "items": [
+          "Docker",
+          "CI/CD",
+          "Jenkins",
+          "Git",
+          "Scrum / Agile",
+          "Jira · Taiga",
+          "Technical SEO",
+          "Core Web Vitals",
+          "Conversion tracking"
+        ]
+      }
+    }
   },
   "projects": {
     "title": "My",
     "titleHighlight": "Projects",
-    "subtitle": "Real projects developed for clients, focused on performance, SEO and exceptional user experience.",
+    "subtitle": "Real products in production and personal projects: web platforms, applied AI and SEO.",
     "viewMore": "View more projects",
     "seeProject": "View project",
-    "viewDetails": "View more details",
+    "viewDetails": "View details",
     "technologies": "Technologies",
     "features": "Key features",
     "category": "Category",
-    "cta": {
-      "title": "Do you have a project in mind?",
-      "description": "I'm available for new projects. Let's work together to create something amazing that stands out in the market.",
-      "button": "Let's talk about your project"
-    }
+    "items": [
+      {
+        "title": "Afición OnTour",
+        "category": "Founder · Web platform",
+        "description": "A platform connecting sports fans with organised trips, centralising registrations, payments, logistics and communication.",
+        "features": [
+          "Secure registrations and payments with automatic fee calculation",
+          "Real-time registration status for organisers",
+          "Structured trip information: dates, destinations, matches and seats",
+          "Simplified accommodation booking with Stay22"
+        ],
+        "technologies": [
+          "Django",
+          "Nuxt 4",
+          "Stay22"
+        ],
+        "link": null,
+        "detail": null
+      },
+      {
+        "title": "Tu Carta en Digital",
+        "category": "Web Platform",
+        "description": "A platform that lets bars and restaurants digitise their menu with a QR code, without native apps, with SEO and multi-venue management.",
+        "features": [
+          "Digital menu with QR, photos, prices and allergens",
+          "Instant price updates",
+          "Management of several venues",
+          "SSR with Nuxt for SEO and fast loading"
+        ],
+        "technologies": [
+          "Nuxt 3",
+          "FastAPI",
+          "Google Analytics",
+          "APIs"
+        ],
+        "link": "https://tucartaendigital.es",
+        "detail": "/proyectos/tu-carta-en-digital"
+      },
+      {
+        "title": "Kiko Undefiled Burger",
+        "category": "Business Website",
+        "description": "Website for a burger restaurant in Granada with server-side rendering and SEO optimisation.",
+        "features": [
+          "Server-side rendering (SSR)",
+          "Advanced SEO optimisation",
+          "Responsive design and fast loading"
+        ],
+        "technologies": [
+          "Vue.js",
+          "Nuxt.js",
+          "SSR",
+          "SEO"
+        ],
+        "link": "https://kikoundefiledburger.com",
+        "detail": "/proyectos/kiko-undefiled-burger"
+      }
+    ]
   },
   "blog": {
     "title": "Blog &",
@@ -384,61 +545,101 @@
     "showingResults": "Showing {count} articles"
   },
   "contact": {
-    "title": "Let's talk about your",
-    "titleHighlight": "Project",
-    "subtitle": "Do you have a project in mind or want to collaborate? Feel free to contact me. I'm always open to new opportunities and interesting conversations.",
-    "formTitle": "Send me a message",
-    "infoTitle": "Contact information",
+    "title": "Ask me to",
+    "titleHighlight": "call you",
+    "subtitle": "Leave your details and I'll call you at the time that suits you best. If you'd rather talk right now, call me directly.",
+    "formTitle": "Call request",
     "name": "Full name",
-    "email": "Email",
     "phone": "Phone",
-    "subject": "Subject",
-    "message": "Message",
-    "send": "Send message",
+    "email": "Email",
+    "role": "What profile do you need?",
+    "schedule": "Best time to call",
+    "message": "Briefly describe your need (optional)",
+    "roleOptions": {
+      "ai": "AI Software Engineer / LLMs",
+      "fullstack": "Full-Stack Developer",
+      "frontend": "Frontend and technical SEO",
+      "automation": "AI-assisted automation and QA",
+      "other": "Other / collaboration"
+    },
+    "scheduleOptions": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "anytime": "Any time that works"
+    },
+    "submit": "Request a call",
     "sending": "Sending...",
-    "success": "Message sent successfully! I'll respond soon.",
-    "error": "There was an error sending the message. Please try again or contact me directly by email.",
+    "success": "Got it! I'll call you at the time you indicated.",
+    "error": "Something went wrong. Call me directly at +34 687 361 991.",
+    "required": "Required fields",
     "placeholders": {
       "name": "Your name",
-      "email": "your@email.com",
-      "phone": "+34 123 456 789",
-      "subject": "How can I help you?",
-      "message": "Tell me about your project..."
+      "phone": "+34 600 000 000",
+      "email": "you@company.com",
+      "message": "E.g.: We're looking for someone to integrate an AI assistant into our backoffice..."
+    },
+    "call": {
+      "title": "Prefer to call right now?",
+      "text": "No forms, no waiting: ask whatever you want directly.",
+      "button": "Call: +34 687 361 991"
     },
     "info": {
       "email": "Email",
       "phone": "Phone",
       "whatsapp": "WhatsApp",
-      "whatsappText": "Send message",
+      "whatsappText": "Message me now",
       "linkedin": "LinkedIn",
       "location": "Location",
       "locationText": "Granada, Andalusia, Spain"
     },
-    "directContact": {
-      "title": "Prefer direct contact?",
-      "description": "You can also write to me directly by email or connect with me on LinkedIn.",
-      "email": "Send Email",
-      "linkedin": "LinkedIn"
-    },
     "availability": {
-      "title": "Available for projects",
-      "description": "Currently open to new opportunities and collaborations. Response time: 24-48 hours."
+      "title": "Available for new projects",
+      "description": "I reply within 24-48 hours. If it's urgent, call me."
     }
   },
   "footer": {
-    "about": "Software Engineer specialized in applied AI, LLMs and full-stack development with Astro and FastAPI.",
+    "about": "AI Software Engineer specialised in applied AI, LLMs and full-stack development with Astro, Nuxt and FastAPI.",
     "links": "Links",
     "contact": "Contact",
     "email": "Email",
     "linkedin": "LinkedIn",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
-    "madeWith": "Developed with",
-    "using": "using Astro and Tailwind CSS"
+    "cta": "Looking for a profile like mine?",
+    "ctaButton": "Call me: +34 687 361 991",
+    "madeWith": "Built with",
+    "using": "using Astro and Tailwind CSS",
+    "rights": "All rights reserved."
   },
   "education": {
-    "title": "Academic",
-    "titleHighlight": "Education"
+    "title": "Education",
+    "titleHighlight": "& certifications",
+    "items": [
+      {
+        "degree": "Multiplatform Application Development (Higher Technician)",
+        "institution": "Escuela Arte Granada (EAG)",
+        "period": "September 2022 - June 2025",
+        "icon": "🎓"
+      },
+      {
+        "degree": "Master in SEO and Web Positioning for Developers",
+        "institution": "Udemy · Victor Robles",
+        "period": "September 2025 - October 2025",
+        "icon": "📈"
+      },
+      {
+        "degree": "Project Management and Agile Methodology Fundamentals",
+        "institution": "Santander Open Academy",
+        "period": "",
+        "icon": "🧭"
+      },
+      {
+        "degree": "Cybersecurity in the Workplace",
+        "institution": "INCIBE - National Cybersecurity Institute",
+        "period": "",
+        "icon": "🔐"
+      }
+    ]
   },
   "language": {
     "select": "Select language",
@@ -446,8 +647,44 @@
     "english": "English"
   },
   "floating": {
-    "whatsapp": "Write me on WhatsApp",
+    "whatsapp": "Message me on WhatsApp",
     "scrollTop": "Back to top",
-    "whatsappMessage": "Hi Pablo, I saw your portfolio and would like to talk to you."
+    "call": "Call me now",
+    "whatsappMessage": "Hi Pablo, I saw your portfolio and I'd like to talk.",
+    "callAria": "Call Pablo Alcalde"
+  },
+  "profiles": {
+    "title": "Profiles I",
+    "titleHighlight": "can cover",
+    "subtitle": "Does your team need any of these profiles? Let's talk on the phone, no commitment.",
+    "items": [
+      {
+        "icon": "🧠",
+        "title": "AI Software Engineer",
+        "text": "I integrate LLMs and local models into real processes: generation, validation and automation with privacy and cost control."
+      },
+      {
+        "icon": "🧩",
+        "title": "Full-Stack Developer",
+        "text": "Frontend with Vue, Nuxt and Astro, backend with FastAPI or Flask, deployment with Docker and CI/CD pipelines."
+      },
+      {
+        "icon": "🔎",
+        "title": "Frontend and technical SEO",
+        "text": "SSR, metadata, Core Web Vitals and conversion tracking so your website is found, loads and converts."
+      },
+      {
+        "icon": "🔄",
+        "title": "AI-assisted automation and QA",
+        "text": "AI-assisted testing, Jenkins integration and optimisation of quality and delivery processes."
+      }
+    ],
+    "cta": "Call me"
+  },
+  "cta": {
+    "title": "Looking for a profile like mine?",
+    "text": "Let's talk on the phone. In ten minutes I'll tell you how I can help your team. No commitment.",
+    "call": "Call me: +34 687 361 991",
+    "form": "Ask me to call you"
   }
 }

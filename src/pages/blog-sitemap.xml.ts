@@ -9,22 +9,40 @@ export const GET: APIRoute = async ({ site }) => {
     return data.draft !== true;
   });
 
+  // Solo se declara alternativa en inglés para artículos con traducción real
+  const enPosts = await getCollection('blog-en', ({ data }) => data.draft !== true);
+  const enSlugs = new Set(enPosts.map((p) => p.slug));
+
   // Generar XML para los posts con hreflang
   const postsXml = blogPosts.map((post) => {
     const lastmod = post.data.pubDate.toISOString();
     const slug = post.slug;
-    
+    const enLink = enSlugs.has(slug)
+      ? `\n      <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}/en/blog/${slug}" />`
+      : '';
+
     return `
     <url>
       <loc>${baseUrl}/blog/${slug}</loc>
       <lastmod>${lastmod}</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
-      <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}/blog/${slug}" />
-      <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}/en/blog/${slug}" />
+      <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}/blog/${slug}" />${enLink}
       <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/blog/${slug}" />
     </url>`;
   }).join('');
+
+  // Versiones en inglés (solo artículos traducidos)
+  const enPostsXml = enPosts.map((post) => `
+    <url>
+      <loc>${baseUrl}/en/blog/${post.slug}</loc>
+      <lastmod>${post.data.pubDate.toISOString()}</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}/blog/${post.slug}" />
+      <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}/en/blog/${post.slug}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/blog/${post.slug}" />
+    </url>`).join('');
 
   // Añadir la página principal del blog
   const blogIndexXml = `
@@ -43,6 +61,7 @@ export const GET: APIRoute = async ({ site }) => {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   ${blogIndexXml}
   ${postsXml}
+  ${enPostsXml}
 </urlset>`.trim();
 
   return new Response(xml, {

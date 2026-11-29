@@ -1,51 +1,57 @@
 ---
 import LanguageSelector from './LanguageSelector.astro';
 import { getLangFromUrl, useTranslations, localizeUrl } from '../utils/i18n';
+import { telHref } from '../utils/contact';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-// Helper para crear URLs localizadas
 const getUrl = (path: string) => localizeUrl(path, lang);
+
+const links = [
+  { href: '/#sobre-mi', label: t('nav.about') },
+  { href: '/#experiencia', label: t('nav.experience') },
+  { href: '/#habilidades', label: t('nav.skills') },
+  { href: '/#proyectos', label: t('nav.projects') },
+  { href: '/blog', label: t('nav.blog') },
+  { href: '/#contacto', label: t('nav.contact') },
+];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-md border-b border-gray-800">
-  <nav class="container-custom mx-auto px-4 py-4">
-    <div class="flex justify-between items-center">
-      <a href={getUrl('/')} class="flex items-center">
-        <img src="/logo-png.png" alt="Pablo Alcalde - Front-end Developer Logo" class="h-12 w-12" width="48" height="48" />
+<header class="fixed top-0 left-0 right-0 z-50 bg-dark/75 backdrop-blur-xl border-b border-white/10">
+  <nav class="container-custom px-4 py-3" aria-label="Principal">
+    <div class="flex justify-between items-center gap-4">
+      <a href={getUrl('/')} class="flex items-center gap-3 shrink-0" aria-label="Pablo Alcalde">
+        <img src="/logo-png.png" alt="Pablo Alcalde" class="h-10 w-10" width="40" height="40" />
+        <span class="hidden sm:block font-display font-semibold leading-tight">
+          Pablo Alcalde
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-primary">AI Software Engineer</span>
+        </span>
       </a>
-      
-      <div class="hidden md:flex items-center space-x-6">
-        <a href={getUrl('/#inicio')} class="nav-link">{t('nav.home')}</a>
-        <a href={getUrl('/#sobre-mi')} class="nav-link">{t('nav.about')}</a>
-        <a href={getUrl('/#experiencia')} class="nav-link">{t('nav.experience')}</a>
-        <a href={getUrl('/#habilidades')} class="nav-link">{t('nav.skills')}</a>
-        <a href={getUrl('/#proyectos')} class="nav-link">{t('nav.projects')}</a>
-        <a href={getUrl('/blog')} class="nav-link">{t('nav.blog')}</a>
-        <a href={getUrl('/#contacto')} class="nav-link">{t('nav.contact')}</a>
-        <LanguageSelector />
+
+      <div class="hidden lg:flex items-center gap-6">
+        {links.map((l) => <a href={getUrl(l.href)} class="nav-link text-sm">{l.label}</a>)}
       </div>
 
-      <!-- Mobile menu button -->
-      <button id="mobile-menu-btn" class="md:hidden text-white">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
+      <div class="flex items-center gap-3">
+        <div class="hidden md:block"><LanguageSelector /></div>
+        <a href={telHref} class="btn-call !px-4 !py-2 text-sm" data-cta="header-call" aria-label={t('floating.callAria')}>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+          </svg>
+          <span>{t('nav.call')}</span>
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-      <div class="flex flex-col space-y-4">
-        <a href={getUrl('/#inicio')} class="nav-link">{t('nav.home')}</a>
-        <a href={getUrl('/#sobre-mi')} class="nav-link">{t('nav.about')}</a>
-        <a href={getUrl('/#experiencia')} class="nav-link">{t('nav.experience')}</a>
-        <a href={getUrl('/#habilidades')} class="nav-link">{t('nav.skills')}</a>
-        <a href={getUrl('/#proyectos')} class="nav-link">{t('nav.projects')}</a>
-        <a href={getUrl('/blog')} class="nav-link">{t('nav.blog')}</a>
-        <a href={getUrl('/#contacto')} class="nav-link">{t('nav.contact')}</a>
-        <div class="pt-4 border-t border-gray-700">
+    <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4">
+      <div class="flex flex-col gap-4">
+        {links.map((l) => <a href={getUrl(l.href)} class="nav-link">{l.label}</a>)}
+        <div class="pt-4 border-t border-white/10 md:hidden">
           <LanguageSelector />
         </div>
       </div>
@@ -57,31 +63,25 @@ const getUrl = (path: string) => localizeUrl(path, lang);
   .nav-link {
     @apply text-gray-300 hover:text-white transition-colors duration-300 relative;
   }
-
   .nav-link::after {
     content: '';
-    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300;
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300;
   }
-
   .nav-link:hover::after {
     @apply w-full;
   }
 </style>
 
 <script>
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
 
-  mobileMenuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
   });
 
-  // Close mobile menu when clicking on a link
-  const mobileLinks = mobileMenu?.querySelectorAll('a');
-  mobileLinks?.forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
-    });
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => menu.classList.add('hidden'));
   });
 </script>
-
