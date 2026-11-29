@@ -528,9 +528,65 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"claude-guia-completa-2025.md": {
+	id: "claude-guia-completa-2025.md";
+  slug: "claude-guia-completa-2025";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"cuanto-cuesta-ia-empresa.md": {
+	id: "cuanto-cuesta-ia-empresa.md";
+  slug: "cuanto-cuesta-ia-empresa";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"fable-5-anthropic.md": {
+	id: "fable-5-anthropic.md";
+  slug: "fable-5-anthropic";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"habilidades-frontend-demandadas-2025.md": {
+	id: "habilidades-frontend-demandadas-2025.md";
+  slug: "habilidades-frontend-demandadas-2025";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"ia-open-source-vs-cloud.md": {
+	id: "ia-open-source-vs-cloud.md";
+  slug: "ia-open-source-vs-cloud";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"precios-apis-ia-2025.md": {
+	id: "precios-apis-ia-2025.md";
+  slug: "precios-apis-ia-2025";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"prompt-engineering-guia.md": {
+	id: "prompt-engineering-guia.md";
+  slug: "prompt-engineering-guia";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "que-hace-un-ai-software-engineer.md": {
 	id: "que-hace-un-ai-software-engineer.md";
   slug: "que-hace-un-ai-software-engineer";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"rag-sistemas-recuperacion.md": {
+	id: "rag-sistemas-recuperacion.md";
+  slug: "rag-sistemas-recuperacion";
   body: string;
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">

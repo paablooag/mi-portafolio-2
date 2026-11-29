@@ -45,7 +45,7 @@
     "title": "About",
     "titleHighlight": "me",
     "greeting": "Hi there 👋",
-    "paragraph1": "I'm Pablo, an <strong class='text-white'>AI Software Engineer</strong> at <strong class='text-white'>UST</strong>, where I work on a project for Telefónica automating the creation and execution of <strong class='text-white'>Test Plans</strong> with <strong class='text-white'>LLMs</strong> and <strong class='text-white'>Ollama</strong>.",
+    "paragraph1": "I'm Pablo, an <strong class='text-ink'>AI Software Engineer</strong> at <strong class='text-ink'>UST</strong>, where I work on a project for Telefónica automating the creation and execution of <strong class='text-ink'>Test Plans</strong> with <strong class='text-ink'>LLMs</strong> and <strong class='text-ink'>Ollama</strong>.",
     "paragraph2": "Before that I was a Frontend Developer & SEO Specialist at Wegow, where I led the front-end of the main website and the backoffice for five months with Vue.js and Nuxt.js.",
     "paragraph3": "My profile combines systems integration, process optimisation and practical use of AI to improve software quality. If you need someone who understands both the code and the business, let's talk.",
     "highlights": [

@@ -266,7 +266,7 @@ function formatDate(date: Date): string {
           <h1 class="text-5xl md:text-6xl font-bold mb-4">
             {t('blog.title')} <span class="gradient-text">{t('blog.titleHighlight')}</span>
           </h1>
-          <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p class="text-xl text-stone-600 max-w-2xl mx-auto">
             {t('blog.subtitle')}
           </p>
         </div>
@@ -275,7 +275,7 @@ function formatDate(date: Date): string {
         <div class="mb-12 space-y-6">
           <!-- Buscador -->
           <div class="w-full">
-            <label for="search-input" class="block text-sm font-medium text-gray-300 mb-2">
+            <label for="search-input" class="block text-sm font-medium text-stone-700 mb-2">
               {t('blog.filters.search')}
             </label>
             <div class="relative">
@@ -283,9 +283,9 @@ function formatDate(date: Date): string {
                 type="text"
                 id="search-input"
                 placeholder={t('blog.filters.searchPlaceholder')}
-                class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 pl-12 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 hover:border-gray-600"
+                class="w-full bg-paper-2 border border-ink/15 text-ink px-4 py-3 pl-12 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 hover:border-gray-600"
               />
-              <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-400">
+              <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-stone-600">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
@@ -296,13 +296,13 @@ function formatDate(date: Date): string {
           <!-- Filtros y contador -->
           <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
             <div class="w-full md:w-auto md:min-w-[300px]">
-              <label for="category-filter" class="block text-sm font-medium text-gray-300 mb-2">
+              <label for="category-filter" class="block text-sm font-medium text-stone-700 mb-2">
                 {t('blog.filters.title')}
               </label>
               <div class="relative">
                 <select 
                   id="category-filter"
-                  class="w-full appearance-none bg-gray-800 border border-gray-700 text-white px-4 py-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 cursor-pointer hover:border-gray-600"
+                  class="w-full appearance-none bg-paper-2 border border-ink/15 text-ink px-4 py-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 cursor-pointer hover:border-gray-600"
                 >
                   <option value="all">{t('blog.filters.all')} ({sortedPosts.length})</option>
                   {allCategories.map((category: string) => {
@@ -315,7 +315,7 @@ function formatDate(date: Date): string {
                     );
                   })}
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-stone-600">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                   </svg>
@@ -325,13 +325,13 @@ function formatDate(date: Date): string {
             
             <!-- Filtro por fecha -->
             <div class="w-full md:w-auto md:min-w-[250px]">
-              <label for="date-filter" class="block text-sm font-medium text-gray-300 mb-2">
+              <label for="date-filter" class="block text-sm font-medium text-stone-700 mb-2">
                 {t('blog.filters.date-filter')}
               </label>
               <div class="relative">
                 <select 
                   id="date-filter"
-                  class="w-full appearance-none bg-gray-800 border border-gray-700 text-white px-4 py-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 cursor-pointer hover:border-gray-600"
+                  class="w-full appearance-none bg-paper-2 border border-ink/15 text-ink px-4 py-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 cursor-pointer hover:border-gray-600"
                 >
                   <option value="all">{t('blog.filters.all-time')}</option>
                   <option value="month">{t('blog.filters.last-month')}</option>
@@ -339,7 +339,7 @@ function formatDate(date: Date): string {
                   <option value="6months">{t('blog.filters.last-6-months')}</option>
                   <option value="year">{t('blog.filters.last-year')}</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-stone-600">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                   </svg>
@@ -349,7 +349,7 @@ function formatDate(date: Date): string {
             
             <!-- Contador de resultados -->
             <div class="flex items-center gap-3">
-              <p id="results-count" class="text-gray-400 text-sm">
+              <p id="results-count" class="text-stone-600 text-sm">
                 {t('blog.showingResults').replace('{count}', sortedPosts.length.toString())}
               </p>
             </div>
@@ -374,15 +374,15 @@ function formatDate(date: Date): string {
                     </span>
                   ))}
                 </div>
-                <h2 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                <h2 class="text-xl font-bold text-ink mb-2 group-hover:text-primary transition-colors">
                   <a href={`/blog/${post.slug}`}>
                     {post.data.title}
                   </a>
                 </h2>
-                <p class="text-gray-400 text-sm mb-3">
+                <p class="text-stone-600 text-sm mb-3">
                   {post.data.description}
                 </p>
-                <div class="flex items-center gap-2 text-gray-500 text-xs mb-4">
+                <div class="flex items-center gap-2 text-stone-500 text-xs mb-4">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
                   </svg>
@@ -407,7 +407,7 @@ function formatDate(date: Date): string {
         <!-- Mensaje si no hay resultados -->
         <div id="no-results" class="card text-center py-12 hidden">
           <div class="mb-4 text-5xl">🔍</div>
-          <p class="text-gray-400 text-lg mb-2">
+          <p class="text-stone-600 text-lg mb-2">
             {t('blog.noResults')}
           </p>
           <button id="reset-filters" class="mt-4 text-primary hover:text-secondary transition-colors">

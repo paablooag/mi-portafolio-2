@@ -60,7 +60,7 @@ const project = {
           <h1 class="text-5xl md:text-6xl font-bold mb-6">
             {project.title}
           </h1>
-          <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-8">
+          <p class="text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed mb-8">
             {project.longDescription}
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -84,30 +84,30 @@ const project = {
     </section>
 
     <!-- Project Details -->
-    <section class="section bg-dark-lighter">
+    <section class="section bg-paper-2">
       <div class="container-custom">
         <div class="grid lg:grid-cols-2 gap-12 items-start">
           <!-- Project Info -->
           <div>
-            <h2 class="text-3xl font-bold text-white mb-6">Detalles del proyecto</h2>
+            <h2 class="text-3xl font-bold text-ink mb-6">Detalles del proyecto</h2>
             
             <div class="space-y-6">
               <div>
-                <h3 class="text-xl font-semibold text-white mb-3">Desafío:</h3>
-                <p class="text-gray-300 leading-relaxed">{project.challenge}</p>
+                <h3 class="text-xl font-semibold text-ink mb-3">Desafío:</h3>
+                <p class="text-stone-700 leading-relaxed">{project.challenge}</p>
               </div>
               
               <div>
-                <h3 class="text-xl font-semibold text-white mb-3">Solución implementada:</h3>
-                <p class="text-gray-300 leading-relaxed">{project.solution}</p>
+                <h3 class="text-xl font-semibold text-ink mb-3">Solución implementada:</h3>
+                <p class="text-stone-700 leading-relaxed">{project.solution}</p>
               </div>
 
               <div>
-                <h3 class="text-xl font-semibold text-white mb-3">Información del proyecto:</h3>
-                <ul class="space-y-2 text-gray-300">
-                  <li><strong class="text-white">Timeline:</strong> {project.timeline}</li>
-                  <li><strong class="text-white">Público objetivo:</strong> {project.target}</li>
-                  <li><strong class="text-white">Categoría:</strong> {project.category}</li>
+                <h3 class="text-xl font-semibold text-ink mb-3">Información del proyecto:</h3>
+                <ul class="space-y-2 text-stone-700">
+                  <li><strong class="text-ink">Timeline:</strong> {project.timeline}</li>
+                  <li><strong class="text-ink">Público objetivo:</strong> {project.target}</li>
+                  <li><strong class="text-ink">Categoría:</strong> {project.category}</li>
                 </ul>
               </div>
             </div>
@@ -115,10 +115,10 @@ const project = {
 
           <!-- Project Features -->
           <div>
-            <h3 class="text-2xl font-semibold text-white mb-6">Características implementadas:</h3>
+            <h3 class="text-2xl font-semibold text-ink mb-6">Características implementadas:</h3>
             <ul class="space-y-3">
               {project.features.map((feature) => (
-                <li class="text-gray-300 flex items-start gap-3">
+                <li class="text-stone-700 flex items-start gap-3">
                   <span class="text-primary mt-1">▹</span>
                   <span>{feature}</span>
                 </li>
@@ -126,10 +126,10 @@ const project = {
             </ul>
 
             <div class="mt-8">
-              <h3 class="text-xl font-semibold text-white mb-4">Tecnologías utilizadas:</h3>
+              <h3 class="text-xl font-semibold text-ink mb-4">Tecnologías utilizadas:</h3>
               <div class="flex flex-wrap gap-3">
                 {project.technologies.map((tech) => (
-                  <span class="text-sm px-4 py-2 bg-dark border border-gray-700 rounded-lg text-gray-300 hover:border-primary transition-colors">
+                  <span class="text-sm px-4 py-2 bg-paper border border-ink/15 rounded-lg text-stone-700 hover:border-primary transition-colors">
                     {tech}
                   </span>
                 ))}
@@ -144,8 +144,8 @@ const project = {
     <section class="section">
       <div class="container-custom">
         <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-white mb-4">Impacto en el sector</h2>
-          <p class="text-gray-400 max-w-2xl mx-auto">
+          <h2 class="text-3xl font-bold text-ink mb-4">Impacto en el sector</h2>
+          <p class="text-stone-600 max-w-2xl mx-auto">
             Los resultados del proyecto demuestran el valor aportado al sector hostelería
           </p>
         </div>
@@ -154,7 +154,7 @@ const project = {
           {project.results.map((result, index) => (
             <div class="card text-center">
               <div class="text-3xl mb-4">✓</div>
-              <p class="text-gray-300">{result}</p>
+              <p class="text-stone-700">{result}</p>
             </div>
           ))}
         </div>
@@ -162,15 +162,15 @@ const project = {
     </section>
 
     <!-- Technical Architecture -->
-    <section class="section bg-dark-lighter">
+    <section class="section bg-paper-2">
       <div class="container-custom">
         <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold text-white mb-8 text-center">Arquitectura técnica</h2>
+          <h2 class="text-3xl font-bold text-ink mb-8 text-center">Arquitectura técnica</h2>
           
           <div class="grid md:grid-cols-2 gap-8">
             <div class="card">
-              <h3 class="text-xl font-semibold text-white mb-4">Frontend (Nuxt.js)</h3>
-              <ul class="space-y-2 text-gray-300">
+              <h3 class="text-xl font-semibold text-ink mb-4">Frontend (Nuxt.js)</h3>
+              <ul class="space-y-2 text-stone-700">
                 <li>• Interfaz de usuario intuitiva</li>
                 <li>• Componentes reutilizables</li>
                 <li>• Optimización SEO integrada</li>
@@ -181,8 +181,8 @@ const project = {
             </div>
 
             <div class="card">
-              <h3 class="text-xl font-semibold text-white mb-4">Backend (FastAPI)</h3>
-              <ul class="space-y-2 text-gray-300">
+              <h3 class="text-xl font-semibold text-ink mb-4">Backend (FastAPI)</h3>
+              <ul class="space-y-2 text-stone-700">
                 <li>• API REST robusta</li>
                 <li>• Autenticación segura</li>
                 <li>• Base de datos PostgreSQL</li>
@@ -200,40 +200,40 @@ const project = {
     <section class="section">
       <div class="container-custom">
         <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-white mb-4">Funcionalidades clave</h2>
-          <p class="text-gray-400 max-w-2xl mx-auto">
+          <h2 class="text-3xl font-bold text-ink mb-4">Funcionalidades clave</h2>
+          <p class="text-stone-600 max-w-2xl mx-auto">
             Características que hacen de Tu Carta en Digital una solución única
           </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
           <div class="card">
-            <h3 class="text-xl font-semibold text-white mb-4">🎨 Personalización</h3>
-            <p class="text-gray-300">
+            <h3 class="text-xl font-semibold text-ink mb-4">Personalización</h3>
+            <p class="text-stone-700">
               Los establecimientos pueden personalizar completamente el diseño de sus cartas, 
               eligiendo colores, fuentes y estilos que reflejen su identidad de marca.
             </p>
           </div>
 
           <div class="card">
-            <h3 class="text-xl font-semibold text-white mb-4">🏢 Multi-establecimiento</h3>
-            <p class="text-gray-300">
+            <h3 class="text-xl font-semibold text-ink mb-4">Multi-establecimiento</h3>
+            <p class="text-stone-700">
               Gestión centralizada de múltiples locales desde una sola cuenta, 
               permitiendo a cadenas de restaurantes administrar todas sus cartas eficientemente.
             </p>
           </div>
 
           <div class="card">
-            <h3 class="text-xl font-semibold text-white mb-4">⚡ Actualizaciones en tiempo real</h3>
-            <p class="text-gray-300">
+            <h3 class="text-xl font-semibold text-ink mb-4">Actualizaciones en tiempo real</h3>
+            <p class="text-stone-700">
               Cambios de precios y platos se reflejan instantáneamente en la carta digital, 
               eliminando la necesidad de imprimir nuevas cartas físicas.
             </p>
           </div>
 
           <div class="card">
-            <h3 class="text-xl font-semibold text-white mb-4">📊 Analytics integrado</h3>
-            <p class="text-gray-300">
+            <h3 class="text-xl font-semibold text-ink mb-4">Analytics integrado</h3>
+            <p class="text-stone-700">
               Google Analytics integrado para que los establecimientos puedan 
               analizar el comportamiento de sus clientes y optimizar sus cartas.
             </p>

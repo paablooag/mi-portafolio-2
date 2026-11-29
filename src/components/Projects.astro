@@ -17,9 +17,9 @@ const t = useTranslations(lang);
 const projects = t('projects.items') as unknown as Project[];
 ---
 
-<section id="proyectos" class="section bg-dark-lighter/40 border-y border-white/5">
+<section id="proyectos" class="section bg-paper-2/40 border-y border-ink/10">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">05 / {t('nav.projects')}</p>
+    <p class="eyebrow mb-3">05 / {t('nav.projects')}</p>
     <h2 class="section-title">
       {t('projects.title')} <span class="gradient-text">{t('projects.titleHighlight')}</span>
     </h2>
@@ -28,16 +28,16 @@ const projects = t('projects.items') as unknown as Project[];
     <div class="grid lg:grid-cols-3 gap-6">
       {projects.map((project) => (
         <article class="card flex flex-col group">
-          <span class="self-start text-xs font-mono uppercase tracking-wider px-3 py-1 bg-primary/15 text-primary rounded-full mb-5">
+          <span class="self-start text-xs font-mono uppercase tracking-wider px-3 py-1 border border-primary/30 text-primary rounded mb-5">
             {project.category}
           </span>
 
-          <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
-          <p class="text-gray-300 mb-6 leading-relaxed">{project.description}</p>
+          <h3 class="text-2xl font-bold text-ink mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
+          <p class="text-stone-700 mb-6 leading-relaxed">{project.description}</p>
 
           <ul class="space-y-2 mb-6">
             {project.features.map((feature) => (
-              <li class="text-gray-400 text-sm flex items-start gap-2">
+              <li class="text-stone-600 text-sm flex items-start gap-2">
                 <span class="text-accent mt-0.5" aria-hidden="true">✓</span>
                 <span>{feature}</span>
               </li>

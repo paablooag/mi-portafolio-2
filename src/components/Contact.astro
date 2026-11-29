@@ -10,9 +10,9 @@ const scheduleOptions = t('contact.scheduleOptions') as unknown as Record<string
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('floating.whatsappMessage'))}`;
 ---
 
-<section id="contacto" class="section bg-dark-lighter/40 border-t border-white/5">
+<section id="contacto" class="section bg-paper-2/40 border-t border-ink/10">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">07 / {t('nav.contact')}</p>
+    <p class="eyebrow mb-3">07 / {t('nav.contact')}</p>
     <h2 class="section-title">
       {t('contact.title')} <span class="gradient-text">{t('contact.titleHighlight')}</span>
     </h2>
@@ -22,7 +22,7 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('floati
       <!-- Formulario de solicitud de llamada -->
       <div class="card !p-8 border-primary/30">
         <h3 class="text-2xl font-bold mb-1">{t('contact.formTitle')}</h3>
-        <p class="text-gray-500 text-sm mb-6">* {t('contact.required')}</p>
+        <p class="text-stone-500 text-sm mb-6">* {t('contact.required')}</p>
 
         <form
           id="call-form"
@@ -90,54 +90,49 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('floati
 
       <!-- Contacto directo -->
       <div class="space-y-5">
-        <div class="card !p-8 bg-gradient-to-br from-accent/15 to-primary/10 border-accent/30">
+        <div class="card !p-8 border-primary/40">
           <p class="eyebrow !text-accent mb-3">{t('contact.call.title')}</p>
-          <a href={telHref} class="block font-display text-3xl font-bold text-white hover:text-accent transition-colors mb-2" data-cta="contact-phone">
+          <a href={telHref} class="block font-display text-3xl font-bold text-ink hover:text-accent transition-colors mb-2" data-cta="contact-phone">
             +34 {PHONE_DISPLAY}
           </a>
-          <p class="text-gray-300 text-sm mb-6">{t('contact.call.text')}</p>
+          <p class="text-stone-700 text-sm mb-6">{t('contact.call.text')}</p>
           <a href={telHref} class="btn-call w-full" data-cta="contact-call">{t('contact.call.button')}</a>
         </div>
 
-        <div class="card divide-y divide-white/5 !p-2">
-          <a href={wa} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group" data-cta="contact-whatsapp">
-            <span class="text-2xl" aria-hidden="true">💬</span>
+        <div class="card divide-y divide-ink/10 !p-2">
+          <a href={wa} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl hover:bg-ink/5 transition-colors group" data-cta="contact-whatsapp">
             <span>
               <span class="block font-semibold">{t('contact.info.whatsapp')}</span>
-              <span class="block text-gray-400 text-sm group-hover:text-primary transition-colors">{t('contact.info.whatsappText')}</span>
+              <span class="block text-stone-600 text-sm group-hover:text-primary transition-colors">{t('contact.info.whatsappText')}</span>
             </span>
           </a>
-          <a href={`mailto:${EMAIL}`} class="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group" data-cta="contact-email">
-            <span class="text-2xl" aria-hidden="true">📧</span>
+          <a href={`mailto:${EMAIL}`} class="flex items-center gap-4 p-4 rounded-xl hover:bg-ink/5 transition-colors group" data-cta="contact-email">
             <span>
               <span class="block font-semibold">{t('contact.info.email')}</span>
-              <span class="block text-gray-400 text-sm break-all group-hover:text-primary transition-colors">{EMAIL}</span>
+              <span class="block text-stone-600 text-sm break-all group-hover:text-primary transition-colors">{EMAIL}</span>
             </span>
           </a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group" data-cta="contact-linkedin">
-            <span class="text-2xl" aria-hidden="true">💼</span>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl hover:bg-ink/5 transition-colors group" data-cta="contact-linkedin">
             <span>
               <span class="block font-semibold">{t('contact.info.linkedin')}</span>
-              <span class="block text-gray-400 text-sm group-hover:text-primary transition-colors">/in/pabloalcaldegarcia</span>
+              <span class="block text-stone-600 text-sm group-hover:text-primary transition-colors">/in/pabloalcaldegarcia</span>
             </span>
           </a>
           <div class="flex items-center gap-4 p-4">
-            <span class="text-2xl" aria-hidden="true">📍</span>
             <span>
               <span class="block font-semibold">{t('contact.info.location')}</span>
-              <span class="block text-gray-400 text-sm">{t('contact.info.locationText')}</span>
+              <span class="block text-stone-600 text-sm">{t('contact.info.locationText')}</span>
             </span>
           </div>
         </div>
 
         <div class="card flex items-start gap-3">
           <span class="relative flex h-3 w-3 mt-1.5 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
           </span>
           <div>
             <h3 class="font-bold">{t('contact.availability.title')}</h3>
-            <p class="text-gray-400 text-sm">{t('contact.availability.description')}</p>
+            <p class="text-stone-600 text-sm">{t('contact.availability.description')}</p>
           </div>
         </div>
       </div>

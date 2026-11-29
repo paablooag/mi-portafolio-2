@@ -8,12 +8,12 @@ const currentYear = new Date().getFullYear();
 const getUrl = (path: string) => localizeUrl(path, lang);
 ---
 
-<footer class="border-t border-white/10 bg-dark-lighter/60 pt-14 pb-24 md:pb-8 px-4">
+<footer class="border-t border-ink/15 bg-paper-2/60 pt-14 pb-24 md:pb-8 px-4">
   <div class="container-custom">
     <div class="grid md:grid-cols-[1.4fr_1fr_1fr] gap-10 mb-12">
       <div>
         <h3 class="text-2xl font-bold mb-3">{t('footer.cta')}</h3>
-        <p class="text-gray-400 text-sm mb-6 max-w-md">{t('footer.about')}</p>
+        <p class="text-stone-600 text-sm mb-6 max-w-md">{t('footer.about')}</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href={telHref} class="btn-call" data-cta="footer-call">{t('footer.ctaButton')}</a>
           <a href={getUrl('/#contacto')} class="btn-outline" data-cta="footer-form">{t('cta.form')}</a>
@@ -22,7 +22,7 @@ const getUrl = (path: string) => localizeUrl(path, lang);
 
       <div>
         <h3 class="text-lg font-semibold mb-4">{t('footer.links')}</h3>
-        <ul class="space-y-2 text-gray-400">
+        <ul class="space-y-2 text-stone-600">
           <li><a href={getUrl('/#sobre-mi')} class="hover:text-primary transition-colors">{t('nav.about')}</a></li>
           <li><a href={getUrl('/#experiencia')} class="hover:text-primary transition-colors">{t('nav.experience')}</a></li>
           <li><a href={getUrl('/#proyectos')} class="hover:text-primary transition-colors">{t('nav.projects')}</a></li>
@@ -33,16 +33,16 @@ const getUrl = (path: string) => localizeUrl(path, lang);
 
       <div>
         <h3 class="text-lg font-semibold mb-4">{t('footer.contact')}</h3>
-        <ul class="space-y-2 text-gray-400">
-          <li><a href={telHref} class="hover:text-primary transition-colors">📞 +34 {PHONE_DISPLAY}</a></li>
-          <li><a href={`mailto:${EMAIL}`} class="hover:text-primary transition-colors break-all">✉️ {EMAIL}</a></li>
-          <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">💬 {t('footer.whatsapp')}</a></li>
-          <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">💼 {t('footer.linkedin')}</a></li>
+        <ul class="space-y-2 text-stone-600">
+          <li><a href={telHref} class="hover:text-primary transition-colors">+34 {PHONE_DISPLAY}</a></li>
+          <li><a href={`mailto:${EMAIL}`} class="hover:text-primary transition-colors break-all">{EMAIL}</a></li>
+          <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">{t('footer.whatsapp')}</a></li>
+          <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">{t('footer.linkedin')}</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between gap-2 text-gray-500 text-sm">
+    <div class="border-t border-ink/15 pt-6 flex flex-col md:flex-row justify-between gap-2 text-stone-500 text-sm">
       <p>© {currentYear} Pablo Alcalde García. {t('footer.rights')}</p>
       <p>{t('footer.madeWith')} ❤️ {t('footer.using')}</p>
     </div>

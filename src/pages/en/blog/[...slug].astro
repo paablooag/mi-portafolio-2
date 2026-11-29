@@ -3,7 +3,6 @@ import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import FloatingButtons from '../../../components/FloatingButtons.astro';
-import CtaBanner from '../../../components/CtaBanner.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -62,12 +61,12 @@ const formatDate = (date: Date) =>
     <article class="section">
       <div class="max-w-3xl mx-auto">
         <nav class="mb-8 text-sm" aria-label="Breadcrumb">
-          <ol class="flex items-center gap-2 text-gray-400">
+          <ol class="flex items-center gap-2 text-stone-600">
             <li><a href="/en" class="hover:text-primary transition-colors">Home</a></li>
             <li aria-hidden="true">/</li>
             <li><a href="/en/blog" class="hover:text-primary transition-colors">Blog</a></li>
             <li aria-hidden="true">/</li>
-            <li class="text-gray-500 truncate">{entry.data.title}</li>
+            <li class="text-stone-500 truncate">{entry.data.title}</li>
           </ol>
         </nav>
 
@@ -78,7 +77,7 @@ const formatDate = (date: Date) =>
             ))}
           </div>
           <h1 class="text-4xl md:text-5xl font-bold mb-5 leading-tight">{entry.data.title}</h1>
-          <div class="flex flex-wrap items-center gap-4 text-gray-400 text-sm">
+          <div class="flex flex-wrap items-center gap-4 text-stone-600 text-sm">
             <span>{entry.data.author}</span>
             <span aria-hidden="true">·</span>
             <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time>
@@ -91,15 +90,9 @@ const formatDate = (date: Date) =>
 
         <footer class="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <a href="/en/blog" class="btn-outline">← Back to blog</a>
-          {hasSpanish && <a href={`/blog/${entry.slug}`} hreflang="es" class="text-sm text-gray-400 hover:text-primary">Leer en español →</a>}
+          {hasSpanish && <a href={`/blog/${entry.slug}`} hreflang="es" class="text-sm text-stone-600 hover:text-primary">Leer en español →</a>}
         </footer>
 
-        <CtaBanner
-          source="blog-post"
-          class="!px-0 mt-12"
-          title="Want to apply this in your team?"
-          text="I'm an AI Software Engineer and full-stack developer. Call me and let's see how to bring it into your product, no commitment."
-        />
       </div>
     </article>
   </main>

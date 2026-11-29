@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#38bdf8',
-        secondary: '#a78bfa',
-        accent: '#34d399',
-        dark: '#070b14',
-        'dark-lighter': '#0e1526',
+        paper: '#f7f3ec',
+        'paper-2': '#eee8db',
+        ink: '#1c1917',
+        // Un solo color de acento (óxido) y un verde discreto solo para "disponible"
+        primary: '#b4420f',
+        secondary: '#8f330b',
+        accent: '#2f6b4f',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Fraunces', 'Georgia', 'serif'],
       },
     },
   },

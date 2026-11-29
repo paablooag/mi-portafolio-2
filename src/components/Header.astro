@@ -17,14 +17,14 @@ const links = [
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-dark/75 backdrop-blur-xl border-b border-white/10">
+<header class="fixed top-0 left-0 right-0 z-50 bg-paper/95 border-b border-ink/15">
   <nav class="container-custom px-4 py-3" aria-label="Principal">
     <div class="flex justify-between items-center gap-4">
       <a href={getUrl('/')} class="flex items-center gap-3 shrink-0" aria-label="Pablo Alcalde">
         <img src="/logo-png.png" alt="Pablo Alcalde" class="h-10 w-10" width="40" height="40" />
         <span class="hidden sm:block font-display font-semibold leading-tight">
           Pablo Alcalde
-          <span class="block font-mono text-[10px] uppercase tracking-widest text-primary">AI Software Engineer</span>
+          <span class="block text-[10px] uppercase tracking-widest text-stone-500 font-sans font-medium">AI Software Engineer</span>
         </span>
       </a>
 
@@ -40,7 +40,7 @@ const links = [
           </svg>
           <span>{t('nav.call')}</span>
         </a>
-        <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button id="mobile-menu-btn" class="lg:hidden text-ink p-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -51,7 +51,7 @@ const links = [
     <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4">
       <div class="flex flex-col gap-4">
         {links.map((l) => <a href={getUrl(l.href)} class="nav-link">{l.label}</a>)}
-        <div class="pt-4 border-t border-white/10 md:hidden">
+        <div class="pt-4 border-t border-ink/15 md:hidden">
           <LanguageSelector />
         </div>
       </div>
@@ -61,11 +61,11 @@ const links = [
 
 <style>
   .nav-link {
-    @apply text-gray-300 hover:text-white transition-colors duration-300 relative;
+    @apply text-stone-700 hover:text-ink transition-colors duration-300 relative;
   }
   .nav-link::after {
     content: '';
-    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300;
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
   }
   .nav-link:hover::after {
     @apply w-full;

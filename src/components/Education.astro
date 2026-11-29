@@ -8,24 +8,19 @@ const t = useTranslations(lang);
 const items = t('education.items') as unknown as Item[];
 ---
 
-<section id="educacion" class="section">
+<section id="educacion" class="section border-t border-ink/10">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">04 / {t('education.title')}</p>
-    <h2 class="section-title mb-14">
-      <span class="gradient-text">{t('education.title')}</span> {t('education.titleHighlight')}
-    </h2>
+    <p class="eyebrow mb-3">04 — {t('education.title')}</p>
+    <h2 class="section-title mb-12">{t('education.title')} <span class="gradient-text">{t('education.titleHighlight')}</span></h2>
 
-    <div class="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+    <ul class="grid md:grid-cols-2 gap-x-12 gap-y-8">
       {items.map((edu) => (
-        <div class="card flex items-start gap-4">
-          <div class="text-4xl shrink-0" aria-hidden="true">{edu.icon}</div>
-          <div>
-            <h3 class="text-lg font-bold text-white mb-1 leading-snug">{edu.degree}</h3>
-            <p class="text-primary font-semibold">{edu.institution}</p>
-            {edu.period && <p class="text-gray-500 text-sm font-mono mt-1">{edu.period}</p>}
-          </div>
-        </div>
+        <li class="border-t border-ink/15 pt-5">
+          <h3 class="text-lg mb-1">{edu.degree}</h3>
+          <p class="text-stone-700">{edu.institution}</p>
+          {edu.period && <p class="text-stone-500 text-sm font-mono mt-1">{edu.period}</p>}
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>

@@ -1,10 +1,9 @@
 ---
-// Banda de llamada a la acción reutilizable. Se coloca entre secciones y al final de las páginas.
+// Banda de llamada a la acción. Se usa entre secciones y al final de las páginas.
 import { getLangFromUrl, useTranslations, localizeUrl } from '../utils/i18n';
 import { telHref } from '../utils/contact';
 
 interface Props {
-  /** Identificador para saber desde qué banda llegan las llamadas/clics */
   source?: string;
   title?: string;
   text?: string;
@@ -17,26 +16,15 @@ const { source = 'banner', title = t('cta.title'), text = t('cta.text'), class: 
 const formHref = localizeUrl('/#contacto', lang);
 ---
 
-<section class:list={['px-4 md:px-8 py-10', className]} aria-label={title}>
-  <div class="container-custom">
-    <div class="relative overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/15 via-dark-lighter to-secondary/15 p-8 md:p-12">
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/20 blur-3xl" aria-hidden="true"></div>
-      <div class="relative grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
-        <div>
-          <p class="eyebrow mb-3">{t('hero.badge')}</p>
-          <h2 class="text-3xl md:text-4xl font-bold mb-3">{title}</h2>
-          <p class="text-gray-300 text-lg">{text}</p>
-        </div>
-        <div class="flex flex-col gap-3">
-          <a href={telHref} class="btn-call text-base" data-cta={`${source}-call`}>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
-            </svg>
-            {t('cta.call')}
-          </a>
-          <a href={formHref} class="btn-outline text-base" data-cta={`${source}-form`}>{t('cta.form')}</a>
-        </div>
-      </div>
+<section class:list={['px-4 md:px-8 py-12', className]} aria-label={title}>
+  <div class="container-custom border-y border-ink/15 py-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl mb-3">{title}</h2>
+      <p class="text-stone-700 text-lg">{text}</p>
+    </div>
+    <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+      <a href={telHref} class="btn-call" data-cta={`${source}-call`}>{t('cta.call')}</a>
+      <a href={formHref} class="btn-outline" data-cta={`${source}-form`}>{t('cta.form')}</a>
     </div>
   </div>
 </section>

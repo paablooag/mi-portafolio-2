@@ -17,55 +17,29 @@ const t = useTranslations(lang);
 const items = t('experience.items') as unknown as Item[];
 ---
 
-<section id="experiencia" class="section">
+<section id="experiencia" class="section border-t border-ink/10">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">02 / {t('nav.experience')}</p>
-    <h2 class="section-title mb-14">
-      {t('experience.title')} <span class="gradient-text">{t('experience.titleHighlight')}</span>
-    </h2>
+    <p class="eyebrow mb-3">02 — {t('nav.experience')}</p>
+    <h2 class="section-title mb-12">{t('experience.title')} <span class="gradient-text">{t('experience.titleHighlight')}</span></h2>
 
-    <ol class="max-w-4xl mx-auto relative border-l border-white/10 ml-3 md:ml-auto space-y-10">
+    <ol class="max-w-4xl">
       {items.map((exp) => (
-        <li class="relative pl-8 md:pl-10">
-          <span
-            class:list={[
-              'absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2 border-dark',
-              exp.current ? 'bg-accent shadow-[0_0_0_4px_rgba(52,211,153,0.25)]' : 'bg-gray-600',
-            ]}
-            aria-hidden="true"
-          ></span>
-
-          <div class="card">
-            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-5">
-              <div>
-                <h3 class="text-2xl font-bold text-white flex flex-wrap items-center gap-3">
-                  {exp.position}
-                  {exp.current && (
-                    <span class="text-xs font-mono uppercase tracking-wider bg-accent/15 text-accent border border-accent/30 px-3 py-1 rounded-full">
-                      {t('experience.current')}
-                    </span>
-                  )}
-                </h3>
-                {exp.url ? (
-                  <a href={exp.url} target="_blank" rel="noopener noreferrer" class="text-lg text-primary font-semibold hover:text-secondary transition-colors">
-                    {exp.company}
-                  </a>
-                ) : (
-                  <p class="text-lg text-primary font-semibold">{exp.company}</p>
-                )}
-              </div>
-              <div class="text-gray-400 text-sm md:text-right font-mono">
-                <p>{exp.period}</p>
-                <p>{exp.location}</p>
-              </div>
-            </div>
-
-            <ul class="space-y-3">
+        <li class="grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10 py-10 border-t border-ink/15">
+          <div>
+            <p class="font-mono text-sm text-stone-600">{exp.period}</p>
+            <p class="text-sm text-stone-500 mt-1">{exp.location}</p>
+            {exp.current && <p class="eyebrow mt-3">{t('experience.current')}</p>}
+          </div>
+          <div>
+            <h3 class="text-2xl mb-1">{exp.position}</h3>
+            {exp.url ? (
+              <a href={exp.url} target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:text-secondary">{exp.company}</a>
+            ) : (
+              <p class="text-primary font-semibold">{exp.company}</p>
+            )}
+            <ul class="mt-5 space-y-3">
               {exp.description.map((line) => (
-                <li class="text-gray-300 flex items-start gap-3 leading-relaxed">
-                  <span class="text-primary mt-1 text-sm" aria-hidden="true">▹</span>
-                  <span>{line}</span>
-                </li>
+                <li class="text-stone-700 leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-stone-400">{line}</li>
               ))}
             </ul>
           </div>

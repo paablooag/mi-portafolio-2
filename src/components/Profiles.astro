@@ -1,6 +1,5 @@
 ---
-// "Perfiles que puedo cubrir": sección pensada para que reclutadores y empresas se identifiquen con una necesidad.
-import { getLangFromUrl, useTranslations, localizeUrl } from '../utils/i18n';
+import { getLangFromUrl, useTranslations } from '../utils/i18n';
 import { telHref } from '../utils/contact';
 
 const lang = getLangFromUrl(Astro.url);
@@ -10,23 +9,18 @@ const items = t('profiles.items') as unknown as { icon: string; title: string; t
 
 <section id="perfiles" class="section">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">{t('hero.role')}</p>
-    <h2 class="section-title">
-      {t('profiles.title')} <span class="gradient-text">{t('profiles.titleHighlight')}</span>
-    </h2>
+    <p class="eyebrow mb-3">{t('hero.role')}</p>
+    <h2 class="section-title">{t('profiles.title')} <span class="gradient-text">{t('profiles.titleHighlight')}</span></h2>
     <p class="section-lead">{t('profiles.subtitle')}</p>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
       {items.map((item, i) => (
-        <article class="card flex flex-col group">
-          <div class="flex items-center justify-between mb-5">
-            <span class="text-4xl" aria-hidden="true">{item.icon}</span>
-            <span class="font-mono text-xs text-gray-600">0{i + 1}</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">{item.text}</p>
-          <a href={telHref} class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all" data-cta={`profile-${i + 1}-call`}>
-            {t('profiles.cta')} <span aria-hidden="true">→</span>
+        <article class="bg-paper p-6 flex flex-col">
+          <span class="font-mono text-xs text-stone-500 mb-6">0{i + 1}</span>
+          <h3 class="text-xl mb-2">{item.title}</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6 flex-1">{item.text}</p>
+          <a href={telHref} class="text-sm font-semibold text-primary hover:text-secondary underline underline-offset-4" data-cta={`profile-${i + 1}-call`}>
+            {t('profiles.cta')}
           </a>
         </article>
       ))}

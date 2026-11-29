@@ -6,29 +6,24 @@ type Group = { title: string; items: string[] };
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const groups: { key: string; icon: string; accent: string; data: Group }[] = [
-  { key: 'frontend', icon: '⚡', accent: 'text-primary', data: t('skills.groups.frontend') as unknown as Group },
-  { key: 'ai', icon: '🤖', accent: 'text-secondary', data: t('skills.groups.ai') as unknown as Group },
-  { key: 'tools', icon: '🛠️', accent: 'text-accent', data: t('skills.groups.tools') as unknown as Group },
+const groups = [
+  t('skills.groups.frontend') as unknown as Group,
+  t('skills.groups.ai') as unknown as Group,
+  t('skills.groups.tools') as unknown as Group,
 ];
 ---
 
-<section id="habilidades" class="section bg-dark-lighter/40 border-y border-white/5">
+<section id="habilidades" class="section border-t border-ink/10">
   <div class="container-custom">
-    <p class="eyebrow text-center mb-3">03 / {t('nav.skills')}</p>
-    <h2 class="section-title mb-14">
-      {t('skills.title')} <span class="gradient-text">{t('skills.titleHighlight')}</span>
-    </h2>
+    <p class="eyebrow mb-3">03 — {t('nav.skills')}</p>
+    <h2 class="section-title mb-12">{t('skills.title')} <span class="gradient-text">{t('skills.titleHighlight')}</span></h2>
 
-    <div class="grid md:grid-cols-3 gap-6">
+    <div class="grid md:grid-cols-3 gap-10">
       {groups.map((g) => (
-        <div class="card">
-          <h3 class:list={['text-xl font-bold mb-6 flex items-center gap-3', g.accent]}>
-            <span class="text-3xl" aria-hidden="true">{g.icon}</span>
-            <span class="text-white">{g.data.title}</span>
-          </h3>
+        <div>
+          <h3 class="text-lg mb-4 pb-3 border-b border-ink/15">{g.title}</h3>
           <ul class="flex flex-wrap gap-2">
-            {g.data.items.map((item) => <li class="chip">{item}</li>)}
+            {g.items.map((item) => <li class="chip">{item}</li>)}
           </ul>
         </div>
       ))}

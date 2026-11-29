@@ -45,7 +45,7 @@
     "title": "Sobre",
     "titleHighlight": "mí",
     "greeting": "Hola 👋",
-    "paragraph1": "Soy Pablo, <strong class='text-white'>AI Software Engineer</strong> en <strong class='text-white'>UST</strong>, donde trabajo en un proyecto para Telefónica automatizando la creación y ejecución de <strong class='text-white'>Planes de Prueba</strong> con <strong class='text-white'>LLMs</strong> y <strong class='text-white'>Ollama</strong>.",
+    "paragraph1": "Soy Pablo, <strong class='text-ink'>AI Software Engineer</strong> en <strong class='text-ink'>UST</strong>, donde trabajo en un proyecto para Telefónica automatizando la creación y ejecución de <strong class='text-ink'>Planes de Prueba</strong> con <strong class='text-ink'>LLMs</strong> y <strong class='text-ink'>Ollama</strong>.",
     "paragraph2": "Antes fui Frontend Developer & SEO Specialist en Wegow, donde llevé el front-end de la web y del backoffice durante cinco meses con Vue.js y Nuxt.js.",
     "paragraph3": "Mi perfil combina integración de sistemas, optimización de procesos y uso práctico de la IA para mejorar la calidad del software. Si buscas a alguien que entienda tanto el código como el negocio, hablemos.",
     "highlights": [
