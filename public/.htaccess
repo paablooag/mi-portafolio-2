@@ -8,29 +8,9 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Configuración de idioma por defecto
-# Si no se especifica idioma, redirigir a español
-RewriteCond %{REQUEST_URI} !^/en/
-RewriteCond %{REQUEST_URI} !^/en$
-RewriteCond %{REQUEST_URI} !^/blog/
-RewriteCond %{REQUEST_URI} !^/proyectos/
-RewriteCond %{REQUEST_URI} !^/robots\.txt$
-RewriteCond %{REQUEST_URI} !^/sitemap.*\.xml$
-RewriteCond %{REQUEST_URI} !^/manifest\.json$
-RewriteCond %{REQUEST_URI} !^/favicon\.ico$
-RewriteCond %{REQUEST_URI} !^/logo-.*\.png$
-RewriteCond %{REQUEST_URI} !^/og-image\.svg$
-RewriteCond %{REQUEST_URI} !^/projects-sitemap\.xml$
-RewriteCond %{REQUEST_URI} !^/src/
-RewriteCond %{REQUEST_URI} !^/node_modules/
-RewriteCond %{REQUEST_URI} !^/\.astro/
-RewriteCond %{REQUEST_URI} !^/dist/
-RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteCond %{REQUEST_URI} !^/api/
-RewriteCond %{REQUEST_URI} !^/404\.html$
-RewriteCond %{REQUEST_URI} !^/index\.html$
-RewriteCond %{REQUEST_URI} !^/$
-RewriteRule ^(.*)$ /$1 [L]
+# (Eliminada la regla genérica `RewriteRule ^(.*)$ /$1 [L]`: reescribía cada URL a sí misma,
+# provocaba un bucle de redirecciones internas y devolvía 500 en /_astro/*.js, rompiendo
+# todo el JavaScript del sitio: menú móvil, selector de idioma y formulario.)
 
 # Headers para SEO
 <IfModule mod_headers.c>
