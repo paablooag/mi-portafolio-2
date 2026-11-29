@@ -17,7 +17,7 @@ const links = [
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-paper/95 border-b border-ink/15">
+<header class="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-ink/15 shadow-sm">
   <nav class="container-custom px-4 py-3" aria-label="Principal">
     <div class="flex justify-between items-center gap-4">
       <a href={getUrl('/')} class="flex items-center gap-3 shrink-0" aria-label="Pablo Alcalde">
@@ -48,10 +48,10 @@ const links = [
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4">
-      <div class="flex flex-col gap-4">
-        {links.map((l) => <a href={getUrl(l.href)} class="nav-link">{l.label}</a>)}
-        <div class="pt-4 border-t border-ink/15 md:hidden">
+    <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-full bg-paper border-b border-ink/15 shadow-lg">
+      <div class="container-custom px-4 py-4 flex flex-col">
+        {links.map((l) => <a href={getUrl(l.href)} class="nav-link text-lg py-3 border-b border-ink/10">{l.label}</a>)}
+        <div class="pt-4 md:hidden">
           <LanguageSelector />
         </div>
       </div>
