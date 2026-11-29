@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingButtons from '../../components/FloatingButtons.astro';
+import ProjectsIndex from '../../components/ProjectsIndex.astro';
+import { projectLabels } from '../../data/projects';
+
+const L = projectLabels.en;
+---
+
+<Layout
+  title={L.indexSeoTitle}
+  description={L.indexSeoDescription}
+  tags={['projects', 'web development', 'Vue.js', 'Nuxt.js', 'FastAPI', 'SEO', 'portfolio']}
+  lang="en"
+  alternates={{ es: '/proyectos', en: '/en/proyectos' }}
+>
+  <Header />
+  <ProjectsIndex lang="en" />
+  <Footer />
+  <FloatingButtons />
+</Layout>

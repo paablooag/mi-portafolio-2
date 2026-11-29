@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../utils/i18n';
+import { getLangFromUrl, useTranslations, localizeUrl } from '../utils/i18n';
 import CtaBanner from './CtaBanner.astro';
 
 type Project = {
@@ -59,7 +59,7 @@ const projects = t('projects.items') as unknown as Project[];
                 </a>
               )}
               {project.detail && (
-                <a href={project.detail} class="btn-outline !px-5 !py-2.5 text-sm flex-1">{t('projects.viewDetails')}</a>
+                <a href={localizeUrl(project.detail, lang)} class="btn-outline !px-5 !py-2.5 text-sm flex-1">{t('projects.viewDetails')}</a>
               )}
             </div>
           )}

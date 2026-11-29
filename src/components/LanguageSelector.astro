@@ -12,19 +12,21 @@ if (currentLang === 'en') {
 currentPath = currentPath.replace(/\/+$/, '') || '/';
 
 // Los artículos del blog solo existen en inglés si hay traducción en blog-en.
-// Si no existe, se envía al listado en inglés en lugar de a un 404.
 const enPosts = await getCollection('blog-en', ({ data }) => data.draft !== true);
 const enSlugs = new Set(enPosts.map((p) => p.slug));
-const blogSlug = currentPath.match(/^\/blog\/([^/]+)\/?$/)?.[1];
+const blogSlug = currentPath.match(/^\/blog\/([^/]+)$/)?.[1];
+const isProjectPath = currentPath === '/proyectos' || /^\/proyectos\/[^/]+$/.test(currentPath);
 
-const hrefFor = (lang: string) => {
+const hrefFor = (lang: string): string => {
   if (lang === 'es') return currentPath;
-  // Solo existen en inglés: home, índice del blog y artículos con traducción.
   if (currentPath === '/') return '/en';
   if (currentPath === '/blog') return '/en/blog';
   if (blogSlug) return enSlugs.has(blogSlug) ? `/en${currentPath}` : '/en/blog';
+  if (isProjectPath) return `/en${currentPath}`;
   return '/en';
 };
+
+const items = Object.entries(languages);
 ---
 
 <div class="language-selector relative">
@@ -44,16 +46,15 @@ const hrefFor = (lang: string) => {
     data-lang-menu
     class="absolute right-0 mt-2 w-40 rounded-xl bg-paper-2 border border-ink/15 shadow-xl opacity-0 invisible transition-all duration-300 z-50 overflow-hidden"
   >
-    {Object.entries(languages).map(([lang, label]) => (
+    {items.map(([lang, label]) => (
       <a
         href={hrefFor(lang)}
         hreflang={lang}
-        class={`block px-4 py-3 text-sm transition-colors duration-200 ${
-          lang === currentLang
-            ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-slate-700 hover:bg-ink/5 hover:text-ink'
-        }`}
         data-lang={lang}
+        class:list={[
+          'block px-4 py-3 text-sm transition-colors duration-200',
+          lang === currentLang ? 'bg-primary/20 text-primary font-semibold' : 'text-slate-700 hover:bg-ink/5 hover:text-ink',
+        ]}
       >
         <div class="flex items-center gap-2">
           <span class="text-lg">{lang === 'es' ? '🇪🇸' : '🇬🇧'}</span>
@@ -66,8 +67,8 @@ const hrefFor = (lang: string) => {
 
 <script>
   document.querySelectorAll('.language-selector').forEach((root) => {
-    const btn = root.querySelector("[data-lang-btn]") as HTMLElement | null;
-    const menu = root.querySelector("[data-lang-menu]") as HTMLElement | null;
+    const btn = root.querySelector('[data-lang-btn]') as HTMLElement | null;
+    const menu = root.querySelector('[data-lang-menu]') as HTMLElement | null;
     const show = (open: boolean) => {
       menu?.classList.toggle('opacity-0', !open);
       menu?.classList.toggle('invisible', !open);

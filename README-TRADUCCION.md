@@ -29,8 +29,8 @@ Para traducir un artículo:
 Un artículo **sin** traducción no se publica bajo `/en/`; el selector de idioma envía a `/en/blog` y los
 sitemaps no anuncian alternativa en inglés (así no se generan URLs que devuelvan 404).
 
-Estado actual: todos los artículos están en español y los 3 más recientes (los orientados a contratación de
-perfiles de IA) tienen traducción al inglés.
+Estado actual: los 53 artículos tienen traducción al inglés en `src/content/blog-en/`, y las páginas de proyecto
+(`/proyectos` y `/en/proyectos`) salen de los datos bilingües de `src/data/projects.ts`.
 
 ## Script de traducción automática (opcional)
 

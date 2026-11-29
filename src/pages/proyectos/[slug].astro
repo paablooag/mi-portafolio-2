@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingButtons from '../../components/FloatingButtons.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { projectsData } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projectsData.es.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout
+  title={project.seo.title}
+  description={project.seo.description}
+  tags={project.seo.tags}
+  alternates={{ es: `/proyectos/${project.slug}`, en: `/en/proyectos/${project.slug}` }}
+>
+  <Header />
+  <ProjectDetail project={project} lang="es" />
+  <Footer />
+  <FloatingButtons />
+</Layout>

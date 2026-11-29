@@ -41,6 +41,22 @@ export const GET: APIRoute = async ({ site }) => {
       lastmod: new Date().toISOString(),
       changefreq: 'monthly',
       priority: '0.9',
+      'xhtml:link': [
+        { rel: 'alternate', hreflang: 'es', href: `${baseUrl}/proyectos` },
+        { rel: 'alternate', hreflang: 'en', href: `${baseUrl}/en/proyectos` },
+        { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl}/proyectos` }
+      ]
+    },
+    {
+      loc: `${baseUrl}/en/proyectos`,
+      lastmod: new Date().toISOString(),
+      changefreq: 'monthly',
+      priority: '0.8',
+      'xhtml:link': [
+        { rel: 'alternate', hreflang: 'es', href: `${baseUrl}/proyectos` },
+        { rel: 'alternate', hreflang: 'en', href: `${baseUrl}/en/proyectos` },
+        { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl}/proyectos` }
+      ]
     },
     {
       loc: `${baseUrl}/en`,
@@ -66,21 +82,19 @@ export const GET: APIRoute = async ({ site }) => {
     },
   ];
 
-  // Proyectos
-  const projects = [
-    {
-      loc: `${baseUrl}/proyectos/kiko-undefiled-burger`,
-      lastmod: new Date().toISOString(),
-      changefreq: 'monthly',
-      priority: '0.8',
-    },
-    {
-      loc: `${baseUrl}/proyectos/tu-carta-en-digital`,
-      lastmod: new Date().toISOString(),
-      changefreq: 'monthly',
-      priority: '0.8',
-    },
-  ];
+  // Proyectos (disponibles en español e inglés)
+  const projectSlugs = ['kiko-undefiled-burger', 'tu-carta-en-digital'];
+  const projects = projectSlugs.flatMap((slug) => {
+    const alt = [
+      { rel: 'alternate', hreflang: 'es', href: `${baseUrl}/proyectos/${slug}` },
+      { rel: 'alternate', hreflang: 'en', href: `${baseUrl}/en/proyectos/${slug}` },
+      { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl}/proyectos/${slug}` }
+    ];
+    return [
+      { loc: `${baseUrl}/proyectos/${slug}`, lastmod: new Date().toISOString(), changefreq: 'monthly', priority: '0.8', 'xhtml:link': alt },
+      { loc: `${baseUrl}/en/proyectos/${slug}`, lastmod: new Date().toISOString(), changefreq: 'monthly', priority: '0.7', 'xhtml:link': alt },
+    ];
+  });
 
   // Posts del blog en español (idioma principal)
   const blogPostsEs = blogPosts.map((post) => ({

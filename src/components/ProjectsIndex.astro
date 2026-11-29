@@ -1,0 +1,75 @@
+---
+import { projectsData, projectLabels, type Lang } from '../data/projects';
+import CtaBanner from './CtaBanner.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const L = projectLabels[lang];
+const projects = projectsData[lang];
+const base = lang === 'en' ? '/en' : '';
+---
+
+<main class="pt-24">
+  <section class="section">
+    <div class="container-custom">
+      <p class="eyebrow mb-3">{L.indexHighlight}</p>
+      <h1 class="text-5xl md:text-6xl mb-6">{L.indexTitle} <span class="gradient-text">{L.indexHighlight}</span></h1>
+      <p class="text-xl text-slate-600 max-w-3xl leading-relaxed">{L.indexLead}</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper-2/40 border-y border-ink/10">
+    <div class="container-custom space-y-12">
+      {projects.map((project) => (
+        <article class="card !p-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+              <p class="eyebrow mb-4">{project.category}</p>
+              <h2 class="text-3xl mb-4">{project.title}</h2>
+              <p class="text-slate-700 mb-6 leading-relaxed text-lg">{project.longDescription}</p>
+
+              <h3 class="text-xl mb-2">{L.indexChallenge}</h3>
+              <p class="text-slate-700 mb-5">{project.challenge}</p>
+              <h3 class="text-xl mb-2">{L.indexSolution}</h3>
+              <p class="text-slate-700 mb-6">{project.solution}</p>
+
+              <h3 class="text-xl mb-3">{L.indexResults}</h3>
+              <ul class="space-y-2 mb-8">
+                {project.results.map((r) => (
+                  <li class="text-slate-700 pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-slate-400">{r}</li>
+                ))}
+              </ul>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn-primary">{L.indexVisit}</a>
+                <a href={`${base}/proyectos/${project.slug}`} class="btn-outline">{L.indexDetails}</a>
+              </div>
+            </div>
+
+            <div class="space-y-8">
+              <div>
+                <h3 class="text-xl mb-4">{L.indexFeatures}</h3>
+                <ul class="space-y-3">
+                  {project.features.map((f) => (
+                    <li class="text-slate-700 pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-slate-400">{f}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-xl mb-4">{L.indexTech}</h3>
+                <ul class="flex flex-wrap gap-2">
+                  {project.technologies.map((t) => <li class="chip">{t}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner source="projects-index" class="pb-20" />
+</main>
