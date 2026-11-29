@@ -97,12 +97,12 @@ function formatDate(date: Date): string {
       <div class="max-w-4xl mx-auto">
         <!-- Breadcrumb -->
         <nav class="mb-8 text-sm">
-          <ol class="flex items-center gap-2 text-stone-600">
+          <ol class="flex items-center gap-2 text-slate-600">
             <li><a href="/" class="hover:text-primary transition-colors">Inicio</a></li>
             <li>/</li>
             <li><a href="/blog" class="hover:text-primary transition-colors">Blog</a></li>
             <li>/</li>
-            <li class="text-stone-500">{entry.data.title}</li>
+            <li class="text-slate-500">{entry.data.title}</li>
           </ol>
         </nav>
 
@@ -120,7 +120,7 @@ function formatDate(date: Date): string {
             {entry.data.title}
           </h1>
           
-          <div class="flex items-center gap-4 text-stone-600">
+          <div class="flex items-center gap-4 text-slate-600">
             <div class="flex items-center gap-2">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
@@ -156,12 +156,12 @@ function formatDate(date: Date): string {
             </a>
             
             <div class="flex items-center gap-4">
-              <span class="text-stone-600">Compartir:</span>
+              <span class="text-slate-600">Compartir:</span>
               <a 
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(entry.data.title)}&url=${encodeURIComponent(Astro.url.href)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-stone-600 hover:text-primary transition-colors"
+                class="text-slate-600 hover:text-primary transition-colors"
                 aria-label="Compartir en Twitter"
               >
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -172,7 +172,7 @@ function formatDate(date: Date): string {
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-stone-600 hover:text-primary transition-colors"
+                class="text-slate-600 hover:text-primary transition-colors"
                 aria-label="Compartir en LinkedIn"
               >
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -194,7 +194,7 @@ function formatDate(date: Date): string {
 <style>
   /* Estilos para el contenido del blog */
   .prose {
-    @apply text-stone-700;
+    @apply text-slate-700;
   }
 
   .prose :global(h1),
@@ -242,7 +242,7 @@ function formatDate(date: Date): string {
   }
 
   .prose :global(blockquote) {
-    @apply border-l-4 border-primary pl-4 italic text-stone-600 my-4;
+    @apply border-l-4 border-primary pl-4 italic text-slate-600 my-4;
   }
 
   .prose :global(strong) {

@@ -16,9 +16,9 @@ const stats = t('hero.stats') as unknown as { value: string; label: string }[];
       <h1 class="text-5xl md:text-7xl leading-[1.02] mb-6">
         {t('hero.greeting')} {t('hero.name')}
       </h1>
-      <p class="font-mono text-sm md:text-base text-stone-600 mb-8">{t('hero.role')}</p>
+      <p class="font-mono text-sm md:text-base text-slate-600 mb-8">{t('hero.role')}</p>
 
-      <p class="text-lg md:text-xl text-stone-700 max-w-2xl mb-10 leading-relaxed">
+      <p class="text-lg md:text-xl text-slate-700 max-w-2xl mb-10 leading-relaxed">
         <Fragment set:html={t('hero.description')} />
         <a href="https://www.ust.com" target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-primary underline-offset-4">{t('hero.company')}</a>.
       </p>
@@ -33,7 +33,7 @@ const stats = t('hero.stats') as unknown as { value: string; label: string }[];
         {stats.map((s) => (
           <div>
             <dt class="font-display text-2xl text-ink">{s.value}</dt>
-            <dd class="text-sm text-stone-600 mt-1">{s.label}</dd>
+            <dd class="text-sm text-slate-600 mt-1">{s.label}</dd>
           </div>
         ))}
       </dl>
@@ -44,12 +44,12 @@ const stats = t('hero.stats') as unknown as { value: string; label: string }[];
       <a href={telHref} class="block font-display text-3xl md:text-4xl text-ink hover:text-primary transition-colors mb-3" data-cta="hero-card-phone">
         +34 {PHONE_DISPLAY}
       </a>
-      <p class="text-stone-600 text-sm mb-6">{t('contact.call.text')}</p>
+      <p class="text-slate-600 text-sm mb-6">{t('contact.call.text')}</p>
       <div class="space-y-3">
         <a href={telHref} class="btn-call w-full" data-cta="hero-card-call">{t('contact.call.button')}</a>
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="btn-outline w-full">{t('contact.info.linkedin')}</a>
       </div>
-      <p class="mt-6 text-xs text-stone-500">{t('contact.availability.description')}</p>
+      <p class="mt-6 text-xs text-slate-500">{t('contact.availability.description')}</p>
     </aside>
   </div>
 </section>

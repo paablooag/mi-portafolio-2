@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#f7f3ec',
-        'paper-2': '#eee8db',
-        ink: '#1c1917',
-        // Un solo color de acento (óxido) y un verde discreto solo para "disponible"
-        primary: '#b4420f',
-        secondary: '#8f330b',
-        accent: '#2f6b4f',
+        paper: '#f8fafc',
+        'paper-2': '#eef2f7',
+        ink: '#0f172a',
+        // Un solo color de acento (azul) sobre base blanca/gris frío
+        primary: '#2563eb',
+        secondary: '#1d4ed8',
+        accent: '#16a34a',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

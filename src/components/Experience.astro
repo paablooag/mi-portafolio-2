@@ -26,8 +26,8 @@ const items = t('experience.items') as unknown as Item[];
       {items.map((exp) => (
         <li class="grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10 py-10 border-t border-ink/15">
           <div>
-            <p class="font-mono text-sm text-stone-600">{exp.period}</p>
-            <p class="text-sm text-stone-500 mt-1">{exp.location}</p>
+            <p class="font-mono text-sm text-slate-600">{exp.period}</p>
+            <p class="text-sm text-slate-500 mt-1">{exp.location}</p>
             {exp.current && <p class="eyebrow mt-3">{t('experience.current')}</p>}
           </div>
           <div>
@@ -39,7 +39,7 @@ const items = t('experience.items') as unknown as Item[];
             )}
             <ul class="mt-5 space-y-3">
               {exp.description.map((line) => (
-                <li class="text-stone-700 leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-stone-400">{line}</li>
+                <li class="text-slate-700 leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-slate-400">{line}</li>
               ))}
             </ul>
           </div>

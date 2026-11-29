@@ -34,10 +34,10 @@ const hrefFor = (lang: string) => {
     aria-label={currentLang === 'es' ? 'Seleccionar idioma' : 'Select language'}
     aria-haspopup="true"
   >
-    <svg class="w-4 h-4 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
     </svg>
-    <span class="text-sm font-medium text-stone-700 uppercase">{currentLang}</span>
+    <span class="text-sm font-medium text-slate-700 uppercase">{currentLang}</span>
   </button>
 
   <div
@@ -51,7 +51,7 @@ const hrefFor = (lang: string) => {
         class={`block px-4 py-3 text-sm transition-colors duration-200 ${
           lang === currentLang
             ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-stone-700 hover:bg-ink/5 hover:text-ink'
+            : 'text-slate-700 hover:bg-ink/5 hover:text-ink'
         }`}
         data-lang={lang}
       >

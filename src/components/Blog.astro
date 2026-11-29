@@ -42,9 +42,9 @@ function formatDate(date: Date): string {
           <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-primary transition-colors">
             <a href={getUrl(`/blog/${post.slug}`)}>{post.data.title}</a>
           </h3>
-          <p class="text-stone-600 text-sm mb-4 line-clamp-3">{post.data.description}</p>
+          <p class="text-slate-600 text-sm mb-4 line-clamp-3">{post.data.description}</p>
           <div class="mt-auto flex items-center justify-between">
-            <time class="text-stone-500 text-xs font-mono" datetime={post.data.pubDate.toISOString()}>
+            <time class="text-slate-500 text-xs font-mono" datetime={post.data.pubDate.toISOString()}>
               {formatDate(post.data.pubDate)}
             </time>
             <a href={getUrl(`/blog/${post.slug}`)} class="inline-flex items-center gap-2 text-primary text-sm hover:gap-3 transition-all">

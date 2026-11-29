@@ -17,8 +17,8 @@ const items = t('education.items') as unknown as Item[];
       {items.map((edu) => (
         <li class="border-t border-ink/15 pt-5">
           <h3 class="text-lg mb-1">{edu.degree}</h3>
-          <p class="text-stone-700">{edu.institution}</p>
-          {edu.period && <p class="text-stone-500 text-sm font-mono mt-1">{edu.period}</p>}
+          <p class="text-slate-700">{edu.institution}</p>
+          {edu.period && <p class="text-slate-500 text-sm font-mono mt-1">{edu.period}</p>}
         </li>
       ))}
     </ul>

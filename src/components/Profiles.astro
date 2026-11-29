@@ -16,9 +16,9 @@ const items = t('profiles.items') as unknown as { icon: string; title: string; t
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
       {items.map((item, i) => (
         <article class="bg-paper p-6 flex flex-col">
-          <span class="font-mono text-xs text-stone-500 mb-6">0{i + 1}</span>
+          <span class="font-mono text-xs text-slate-500 mb-6">0{i + 1}</span>
           <h3 class="text-xl mb-2">{item.title}</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-6 flex-1">{item.text}</p>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">{item.text}</p>
           <a href={telHref} class="text-sm font-semibold text-primary hover:text-secondary underline underline-offset-4" data-cta={`profile-${i + 1}-call`}>
             {t('profiles.cta')}
           </a>

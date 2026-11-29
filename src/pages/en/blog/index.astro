@@ -33,7 +33,7 @@ const formatDate = (date: Date) =>
           <h1 class="text-5xl md:text-6xl font-bold mb-4">
             Blog & <span class="gradient-text">Articles</span>
           </h1>
-          <p class="text-xl text-stone-600 max-w-2xl mx-auto">
+          <p class="text-xl text-slate-600 max-w-2xl mx-auto">
             Practical notes on applied AI, local LLMs, full-stack development and how to hire for them.
           </p>
         </div>
@@ -49,9 +49,9 @@ const formatDate = (date: Date) =>
               <h2 class="text-xl font-bold text-ink mb-3 group-hover:text-primary transition-colors">
                 <a href={`/en/blog/${post.slug}`}>{post.data.title}</a>
               </h2>
-              <p class="text-stone-600 text-sm mb-4">{post.data.description}</p>
+              <p class="text-slate-600 text-sm mb-4">{post.data.description}</p>
               <div class="mt-auto flex items-center justify-between">
-                <time class="text-stone-500 text-xs font-mono" datetime={post.data.pubDate.toISOString()}>
+                <time class="text-slate-500 text-xs font-mono" datetime={post.data.pubDate.toISOString()}>
                   {formatDate(post.data.pubDate)}
                 </time>
                 <a href={`/en/blog/${post.slug}`} class="inline-flex items-center gap-2 text-primary text-sm hover:gap-3 transition-all">
@@ -63,7 +63,7 @@ const formatDate = (date: Date) =>
         </div>
 
         <div class="card text-center max-w-2xl mx-auto">
-          <p class="text-stone-700 mb-4">
+          <p class="text-slate-700 mb-4">
             There are {spanishCount} more articles on frontend, SEO, interviews and AI, currently available in Spanish only.
           </p>
           <a href="/blog" class="btn-outline" hreflang="es">Browse the Spanish blog</a>
