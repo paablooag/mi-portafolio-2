@@ -1,6 +1,6 @@
 ---
 title: "SEO para respuestas de IA (GEO): cómo conseguir que te citen"
-description: "Qué es el GEO (Generative Engine Optimization), en qué se parece y se diferencia del SEO y qué puedes hacer hoy para aparecer en las respuestas de ChatGPT, Gemini y Perplexity."
+description: "Qué es el GEO (Generative Engine Optimization), en qué se parece al SEO y qué puedes hacer hoy para que ChatGPT, Gemini o Perplexity te citen."
 pubDate: 2026-11-30
 author: "Pablo Alcalde García"
 tags: ["SEO", "GEO", "IA", "Posicionamiento", "Marketing Digital"]

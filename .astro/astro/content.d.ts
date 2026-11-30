@@ -141,6 +141,20 @@ declare module 'astro:content' {
 
 	type ContentEntryMap = {
 		"blog": {
+"accesibilidad-web-european-accessibility-act.md": {
+	id: "accesibilidad-web-european-accessibility-act.md";
+  slug: "accesibilidad-web-european-accessibility-act";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"agentes-de-ia-guia-practica.md": {
+	id: "agentes-de-ia-guia-practica.md";
+  slug: "agentes-de-ia-guia-practica";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "astro-guia-completa-2025.md": {
 	id: "astro-guia-completa-2025.md";
   slug: "astro-guia-completa-2025";
@@ -204,6 +218,20 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"consent-mode-v2-rgpd-cookies.md": {
+	id: "consent-mode-v2-rgpd-cookies.md";
+  slug: "consent-mode-v2-rgpd-cookies";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse.md": {
+	id: "contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse.md";
+  slug: "contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "core-web-vitals-2025.md": {
 	id: "core-web-vitals-2025.md";
   slug: "core-web-vitals-2025";
@@ -249,6 +277,13 @@ declare module 'astro:content' {
 "errores-seo-que-matan-tu-web.md": {
 	id: "errores-seo-que-matan-tu-web.md";
   slug: "errores-seo-que-matan-tu-web";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"evals-llm-produccion.md": {
+	id: "evals-llm-produccion.md";
+  slug: "evals-llm-produccion";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">
@@ -316,6 +351,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"json-ld-datos-estructurados-2026.md": {
+	id: "json-ld-datos-estructurados-2026.md";
+  slug: "json-ld-datos-estructurados-2026";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "link-building-estrategias-2025.md": {
 	id: "link-building-estrategias-2025.md";
   slug: "link-building-estrategias-2025";
@@ -340,6 +382,20 @@ declare module 'astro:content' {
 "llm-para-desarrolladores.md": {
 	id: "llm-para-desarrolladores.md";
   slug: "llm-para-desarrolladores";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"llms-txt-merece-la-pena.md": {
+	id: "llms-txt-merece-la-pena.md";
+  slug: "llms-txt-merece-la-pena";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"mcp-model-context-protocol.md": {
+	id: "mcp-model-context-protocol.md";
+  slug: "mcp-model-context-protocol";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">
@@ -379,6 +435,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"modelos-de-lenguaje-pequenos-slm.md": {
+	id: "modelos-de-lenguaje-pequenos-slm.md";
+  slug: "modelos-de-lenguaje-pequenos-slm";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "negociar-salario-oferta-tech.md": {
 	id: "negociar-salario-oferta-tech.md";
   slug: "negociar-salario-oferta-tech";
@@ -407,6 +470,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"playwright-vs-cypress-2026.md": {
+	id: "playwright-vs-cypress-2026.md";
+  slug: "playwright-vs-cypress-2026";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "portfolio-frontend-que-impresiona.md": {
 	id: "portfolio-frontend-que-impresiona.md";
   slug: "portfolio-frontend-que-impresiona";
@@ -431,6 +501,13 @@ declare module 'astro:content' {
 "preguntas-vue-nuxt-entrevista.md": {
 	id: "preguntas-vue-nuxt-entrevista.md";
   slug: "preguntas-vue-nuxt-entrevista";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"prompt-caching-ahorrar-costes.md": {
+	id: "prompt-caching-ahorrar-costes.md";
+  slug: "prompt-caching-ahorrar-costes";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">
@@ -477,6 +554,34 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"rag-vs-contexto-largo.md": {
+	id: "rag-vs-contexto-largo.md";
+  slug: "rag-vs-contexto-largo";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"reducir-inp-casos-practicos.md": {
+	id: "reducir-inp-casos-practicos.md";
+  slug: "reducir-inp-casos-practicos";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"roadmap-ai-engineer-2026.md": {
+	id: "roadmap-ai-engineer-2026.md";
+  slug: "roadmap-ai-engineer-2026";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"seguridad-llm-prompt-injection.md": {
+	id: "seguridad-llm-prompt-injection.md";
+  slug: "seguridad-llm-prompt-injection";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "seo-local-negocio.md": {
 	id: "seo-local-negocio.md";
   slug: "seo-local-negocio";
@@ -498,6 +603,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"seo-para-ia-geo.md": {
+	id: "seo-para-ia-geo.md";
+  slug: "seo-para-ia-geo";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "seo-tecnico-guia.md": {
 	id: "seo-tecnico-guia.md";
   slug: "seo-tecnico-guia";
@@ -508,12 +620,54 @@ declare module 'astro:content' {
 "soft-skills-desarrollador.md": {
 	id: "soft-skills-desarrollador.md";
   slug: "soft-skills-desarrollador";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"spec-driven-development-ia.md": {
+	id: "spec-driven-development-ia.md";
+  slug: "spec-driven-development-ia";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"speculation-rules-prefetch.md": {
+	id: "speculation-rules-prefetch.md";
+  slug: "speculation-rules-prefetch";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"vibe-coding-buenas-practicas.md": {
+	id: "vibe-coding-buenas-practicas.md";
+  slug: "vibe-coding-buenas-practicas";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"view-transitions-api.md": {
+	id: "view-transitions-api.md";
+  slug: "view-transitions-api";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
 };
 "blog-en": {
+"accesibilidad-web-european-accessibility-act.md": {
+	id: "accesibilidad-web-european-accessibility-act.md";
+  slug: "accesibilidad-web-european-accessibility-act";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"agentes-de-ia-guia-practica.md": {
+	id: "agentes-de-ia-guia-practica.md";
+  slug: "agentes-de-ia-guia-practica";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "astro-guia-completa-2025.md": {
 	id: "astro-guia-completa-2025.md";
   slug: "astro-guia-completa-2025";
@@ -577,6 +731,20 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"consent-mode-v2-rgpd-cookies.md": {
+	id: "consent-mode-v2-rgpd-cookies.md";
+  slug: "consent-mode-v2-rgpd-cookies";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse.md": {
+	id: "contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse.md";
+  slug: "contratar-ingeniero-ia-freelance-vs-agencia-vs-inhouse";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "core-web-vitals-2025.md": {
 	id: "core-web-vitals-2025.md";
   slug: "core-web-vitals-2025";
@@ -622,6 +790,13 @@ declare module 'astro:content' {
 "errores-seo-que-matan-tu-web.md": {
 	id: "errores-seo-que-matan-tu-web.md";
   slug: "errores-seo-que-matan-tu-web";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"evals-llm-produccion.md": {
+	id: "evals-llm-produccion.md";
+  slug: "evals-llm-produccion";
   body: string;
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
@@ -689,6 +864,13 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"json-ld-datos-estructurados-2026.md": {
+	id: "json-ld-datos-estructurados-2026.md";
+  slug: "json-ld-datos-estructurados-2026";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "link-building-estrategias-2025.md": {
 	id: "link-building-estrategias-2025.md";
   slug: "link-building-estrategias-2025";
@@ -713,6 +895,20 @@ declare module 'astro:content' {
 "llm-para-desarrolladores.md": {
 	id: "llm-para-desarrolladores.md";
   slug: "llm-para-desarrolladores";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"llms-txt-merece-la-pena.md": {
+	id: "llms-txt-merece-la-pena.md";
+  slug: "llms-txt-merece-la-pena";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"mcp-model-context-protocol.md": {
+	id: "mcp-model-context-protocol.md";
+  slug: "mcp-model-context-protocol";
   body: string;
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
@@ -752,6 +948,13 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"modelos-de-lenguaje-pequenos-slm.md": {
+	id: "modelos-de-lenguaje-pequenos-slm.md";
+  slug: "modelos-de-lenguaje-pequenos-slm";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "negociar-salario-oferta-tech.md": {
 	id: "negociar-salario-oferta-tech.md";
   slug: "negociar-salario-oferta-tech";
@@ -780,6 +983,13 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"playwright-vs-cypress-2026.md": {
+	id: "playwright-vs-cypress-2026.md";
+  slug: "playwright-vs-cypress-2026";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "portfolio-frontend-que-impresiona.md": {
 	id: "portfolio-frontend-que-impresiona.md";
   slug: "portfolio-frontend-que-impresiona";
@@ -804,6 +1014,13 @@ declare module 'astro:content' {
 "preguntas-vue-nuxt-entrevista.md": {
 	id: "preguntas-vue-nuxt-entrevista.md";
   slug: "preguntas-vue-nuxt-entrevista";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"prompt-caching-ahorrar-costes.md": {
+	id: "prompt-caching-ahorrar-costes.md";
+  slug: "prompt-caching-ahorrar-costes";
   body: string;
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
@@ -850,6 +1067,34 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"rag-vs-contexto-largo.md": {
+	id: "rag-vs-contexto-largo.md";
+  slug: "rag-vs-contexto-largo";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"reducir-inp-casos-practicos.md": {
+	id: "reducir-inp-casos-practicos.md";
+  slug: "reducir-inp-casos-practicos";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"roadmap-ai-engineer-2026.md": {
+	id: "roadmap-ai-engineer-2026.md";
+  slug: "roadmap-ai-engineer-2026";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"seguridad-llm-prompt-injection.md": {
+	id: "seguridad-llm-prompt-injection.md";
+  slug: "seguridad-llm-prompt-injection";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "seo-local-negocio.md": {
 	id: "seo-local-negocio.md";
   slug: "seo-local-negocio";
@@ -871,6 +1116,13 @@ declare module 'astro:content' {
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">
 } & { render(): Render[".md"] };
+"seo-para-ia-geo.md": {
+	id: "seo-para-ia-geo.md";
+  slug: "seo-para-ia-geo";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
 "seo-tecnico-guia.md": {
 	id: "seo-tecnico-guia.md";
   slug: "seo-tecnico-guia";
@@ -881,6 +1133,34 @@ declare module 'astro:content' {
 "soft-skills-desarrollador.md": {
 	id: "soft-skills-desarrollador.md";
   slug: "soft-skills-desarrollador";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"spec-driven-development-ia.md": {
+	id: "spec-driven-development-ia.md";
+  slug: "spec-driven-development-ia";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"speculation-rules-prefetch.md": {
+	id: "speculation-rules-prefetch.md";
+  slug: "speculation-rules-prefetch";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"vibe-coding-buenas-practicas.md": {
+	id: "vibe-coding-buenas-practicas.md";
+  slug: "vibe-coding-buenas-practicas";
+  body: string;
+  collection: "blog-en";
+  data: InferEntrySchema<"blog-en">
+} & { render(): Render[".md"] };
+"view-transitions-api.md": {
+	id: "view-transitions-api.md";
+  slug: "view-transitions-api";
   body: string;
   collection: "blog-en";
   data: InferEntrySchema<"blog-en">

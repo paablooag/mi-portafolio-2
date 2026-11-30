@@ -1,6 +1,6 @@
 ---
 title: "SEO for AI answers (GEO): how to get cited"
-description: "What GEO (Generative Engine Optimization) is, how it is similar to and different from SEO, and what you can do today to appear in ChatGPT, Gemini and Perplexity answers."
+description: "What GEO (Generative Engine Optimization) is, how it compares to SEO and what you can do today to get cited by ChatGPT, Gemini and Perplexity."
 pubDate: 2026-11-30
 author: "Pablo Alcalde García"
 tags: ["SEO", "GEO", "AI", "Rankings", "Digital Marketing"]

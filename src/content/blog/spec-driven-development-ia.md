@@ -1,5 +1,5 @@
 ---
-title: "Desarrollo guiado por especificaciones con IA: escribe la spec, deja que la IA implemente"
+title: "Spec-driven development con IA: primero la spec, luego el código"
 description: "Qué es el spec-driven development, por qué mejora el código generado por IA, una plantilla de especificación lista para usar y cómo integrarlo en tu equipo."
 pubDate: 2026-11-30
 author: "Pablo Alcalde García"
